@@ -469,7 +469,7 @@ function brief(s){const d=derive(s),f=d.f,mp=get(MPOS,s.pos),L=get(LIGHT,s.light
  const ph=(d.g.ph||'fashion').replace(/ magazine$/,'');
  const pose=POSE.find(p=>p.k===s.pose),pt=pose?((s.type==='group'&&pose.g)||pose.p):'';
  const fp=FRP[s.framing].person,w=s.wardrobe.trim(),set=s.setting.trim();
- P.push(`A ${ph} magazine cover, ${s.aspect}. The masthead "${d.brand}" sits ${mp.s}, in ${f.name}, ${colorWord(d.mh)}.${s.tagline.trim()?` A small line beneath it reads "${s.tagline.trim()}".`:''}${s.frame!=='none'?` A ${colorWord(d.fr.hex)} border frames the cover.`:''}`);
+ P.push(`A ${ph} magazine cover, ${s.aspect==='9:16'?'vertical':'portrait'} format. The masthead "${d.brand}" sits ${mp.s}, in ${f.name}, ${colorWord(d.mh)}.${s.tagline.trim()?` A small line beneath it reads "${s.tagline.trim()}".`:''}${s.frame!=='none'?` A ${colorWord(d.fr.hex)} border frames the cover.`:''}`);
  P.push(`${cap1(subjectOf(s))}${pt?`, ${pt}`:''}${w?`, wearing ${w}`:''}. ${cap1(fp)}${set?`, against ${set}`:''}. ${cap1(L.p)}, shot on ${get(LENS,s.lens).p}, ${get(GRADE,s.grade).p}.${d.moods.length?` Mood: ${listJoin(d.moods)}.`:''}`);
  const rt=refTxt(s);if(rt)P.push(rt);
  const T=[];
@@ -524,7 +524,6 @@ function director(s){const d=derive(s),f=d.f,pad=(a,b)=>(a+':').padEnd(13)+b,out
 function jsonOut(s){const d=derive(s),f=d.f,L=get(LIGHT,s.light),o={};
  const clean=x=>{Object.keys(x).forEach(k=>{if(x[k]===''||x[k]==null||(Array.isArray(x[k])&&!x[k].length))delete x[k]});return x};
  o.deliverable=`${d.g.ph?d.g.ph.replace(/ magazine$/,'')+' ':''}magazine cover`;
- o.settings=clean({aspect_ratio:s.aspect,resolution:s.res,presentation:get(SURF,s.surface).p});
  const rn=[rosterGet(s.mA),s.type==='group'?rosterGet(s.mB):null].filter(Boolean).map(x=>x.n);o.scene=clean({model_roster:rn,[d.ill?'artwork':'subject']:subjectOf(s),pose:d.isP?(POSE.find(p=>p.k===s.pose)||{}).p:'',[d.isP?'styling':'details']:s.wardrobe.trim(),setting:s.setting.trim(),framing:FRP[s.framing][s.type==='group'?'person':s.type],mood:d.moods});
  if(d.ill)o.medium=get(MEDIUM,s.medium).p;else o.photography={lighting:!d.isP&&L.pn?L.pn:L.p,lens:get(LENS,s.lens).p,color_grade:get(GRADE,s.grade).p};
  const rf=s.refs.filter(x=>x.d.trim());if(rf.length)o.references=rf.map(x=>({shows:x.d.trim(),use_for:x.r}));
