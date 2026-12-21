@@ -465,12 +465,20 @@ function rules(s,d,det){
 }
 function overlapNote(s){return s.pos==='overlap'&&(s.type==='person'||s.type==='group'||s.type==='nature')}
 /* ---------- formats ---------- */
-function brief(s,det){det=det||s.detail;const d=derive(s);
- if(det==='compact')return compact(s);
- const P=[purpose(s,d)];
- P.push(...scene(s,det));
- P.push(...typeParts(s,d,det));
- P.push(rules(s,d,det));
+function brief(s){const d=derive(s),f=d.f,mp=get(MPOS,s.pos),L=get(LIGHT,s.light),P=[];
+ const ph=(d.g.ph||'fashion').replace(/ magazine$/,'');
+ const pose=POSE.find(p=>p.k===s.pose),pt=pose?((s.type==='group'&&pose.g)||pose.p):'';
+ const fp=FRP[s.framing].person,w=s.wardrobe.trim(),set=s.setting.trim();
+ P.push(`A ${ph} magazine cover, ${s.aspect}. The masthead "${d.brand}" sits ${mp.s}, in ${f.name}, ${colorWord(d.mh)}.${s.tagline.trim()?` A small line beneath it reads "${s.tagline.trim()}".`:''}${s.frame!=='none'?` A ${colorWord(d.fr.hex)} border frames the cover.`:''}`);
+ P.push(`${cap1(subjectOf(s))}${pt?`, ${pt}`:''}${w?`, wearing ${w}`:''}. ${cap1(fp)}${set?`, against ${set}`:''}. ${cap1(L.p)}, shot on ${get(LENS,s.lens).p}, ${get(GRADE,s.grade).p}.${d.moods.length?` Mood: ${listJoin(d.moods)}.`:''}`);
+ const rt=refTxt(s);if(rt)P.push(rt);
+ const T=[];
+ if(s.headline.trim())T.push(`Headline "${s.headline.trim()}" in ${f.hn}, ${get(HPOS,s.hpos).p}.`);
+ if(d.lines.length)T.push(`Cover lines ${get(PLACE,s.place).p}: ${d.lines.map(l=>`"${l}"`).join('; ')}.`);
+ if(s.badge.trim()&&s.bshape!=='none')T.push(`${cap1(get(BSHAPE,s.bshape).p)} reading "${s.badge.trim()}".`);
+ const fo=footParts(s,d).map(x=>x.replace(/^[a-z ]+ "/,'"'));if(fo.length||s.barcode)T.push(`Small footer text: ${fo.join(', ')}${s.barcode?`${fo.length?', with ':'A '}a barcode in the lower right`:''}.`);
+ T.push('All text is spelled exactly as written, with no other text or logos.');
+ P.push(T.join(' '));
  return P.filter(Boolean).join('\n\n');
 }
 function compact(s){const d=derive(s),f=d.f,P=[];
@@ -515,8 +523,8 @@ function director(s){const d=derive(s),f=d.f,pad=(a,b)=>(a+':').padEnd(13)+b,out
 }
 function jsonOut(s){const d=derive(s),f=d.f,L=get(LIGHT,s.light),o={};
  const clean=x=>{Object.keys(x).forEach(k=>{if(x[k]===''||x[k]==null||(Array.isArray(x[k])&&!x[k].length))delete x[k]});return x};
- o.target_model=MODELS[s.model].n;o.deliverable=`${d.g.ph?d.g.ph.replace(/ magazine$/,'')+' ':''}magazine cover`;
- o.settings=clean({aspect_ratio:s.aspect,resolution:s.res,thinking_level:MODELS[s.model].think?'high':'',presentation:get(SURF,s.surface).p});
+ o.deliverable=`${d.g.ph?d.g.ph.replace(/ magazine$/,'')+' ':''}magazine cover`;
+ o.settings=clean({aspect_ratio:s.aspect,resolution:s.res,presentation:get(SURF,s.surface).p});
  const rn=[rosterGet(s.mA),s.type==='group'?rosterGet(s.mB):null].filter(Boolean).map(x=>x.n);o.scene=clean({model_roster:rn,[d.ill?'artwork':'subject']:subjectOf(s),pose:d.isP?(POSE.find(p=>p.k===s.pose)||{}).p:'',[d.isP?'styling':'details']:s.wardrobe.trim(),setting:s.setting.trim(),framing:FRP[s.framing][s.type==='group'?'person':s.type],mood:d.moods});
  if(d.ill)o.medium=get(MEDIUM,s.medium).p;else o.photography={lighting:!d.isP&&L.pn?L.pn:L.p,lens:get(LENS,s.lens).p,color_grade:get(GRADE,s.grade).p};
  const rf=s.refs.filter(x=>x.d.trim());if(rf.length)o.references=rf.map(x=>({shows:x.d.trim(),use_for:x.r}));
