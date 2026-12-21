@@ -226,6 +226,7 @@ dialog .db{padding:12px 18px 18px;overflow:auto;max-height:60vh;display:grid;gap
   <section class="chap" data-c="1"><header><span class="num">02</span><div><h3>Cover model &amp; styling</h3><div class="sum" id="sum1"></div></div><span class="chev">›</span></header>
    <div class="body"><div><div class="inner">
     <div><div class="lbl"><span>Cover subject</span></div><div class="chips" data-key="type" id="cType"></div></div>
+    <div><div class="lbl"><span>Model roster</span><span class="r">fictional personas · fixed looks</span></div><div class="row2"><select class="in" id="selA" aria-label="Model 1"></select><select class="in" id="selB" aria-label="Model 2"></select></div></div>
     <div><div class="lbl"><span>Subject</span><span class="r"><button class="ico" data-idea="subject">↻ IDEA</button></span></div><textarea class="in" rows="2" data-bind="subject" placeholder="Who or what is on the cover?"></textarea></div>
     <div><div class="lbl"><span id="lblWard">Styling &amp; wardrobe</span><span class="r"><button class="ico" data-idea="wardrobe">↻ IDEA</button></span></div><input class="in" data-bind="wardrobe" placeholder="Outfit, materials or details"></div>
     <div id="poseBox"><div class="lbl"><span>Pose</span></div><div class="chips" data-key="pose" id="cPose"></div></div>
@@ -308,7 +309,7 @@ const FONTS={
  elegant:{l:'Old-style',fam:"'Cormorant Garamond',serif",w:700,ls:'.04em',name:'Cormorant Garamond Bold',desc:'a refined old-style serif with delicate detail',hf:"'Cormorant Garamond',serif",hw:600,hi:'italic',hn:'Cormorant Garamond SemiBold Italic'}
 };
 const O=(o)=>Object.entries(o).map(([k,v])=>({k,...v}));
-const TYPES=O({person:{l:'Model'},group:{l:'Duo / group'},object:{l:'Accessories'},place:{l:'Set / location'},illus:{l:'Fashion illustration'}});
+const TYPES=O({person:{l:'Single model'},group:{l:'Duo / group'}});
 const FRAMING=O({closeup:{l:'Tight close-up'},hs:{l:'Head & shoulders'},half:{l:'Half-length'},full:{l:'Full-length'},wide:{l:'Wide scene'},flat:{l:'Overhead'}});
 const FRP={closeup:{person:'a tight beauty close-up from the collarbones up',object:'a tight hero close-up with shallow depth of field',nature:'a tight telephoto frame',place:'a tight detail frame',illus:'a tight, zoomed-in composition'},
  hs:{person:'a head-and-shoulders portrait',object:'a close hero shot from a slightly low angle',nature:'a medium telephoto frame',place:'a medium frame',illus:'a bold, centered composition'},
@@ -365,10 +366,6 @@ const GENRES={
   s:{brand:'Mademoiselle',tagline:'',issue:'',date:'OCTOBER 1967 STYLE ISSUE',price:'$0.50',url:'',subject:'a model with a bouffant and winged liner, glancing away',wardrobe:'a mod mini dress with a bold geometric print and white go-go boots',setting:'a pastel studio with a colored paper backdrop',headline:'Mod Moment',lines:['The mini that changed everything','Hair: how to build the bouffant','Boots, boots, boots'],badge:'',bshape:'none'}}),
  gala:G({n:'Red Carpet',k:'Eveningwear & gala',ph:'eveningwear and red-carpet fashion magazine',font:'didone',pos:'top',mcase:'upper',frame:'none',pal:['#1a0508','#4a0f18','#ffffff','#d4af37'],type:'person',framing:'full',pose:'shoulder',light:'strobe',lens:'50',grade:'warm',mood:['Luxurious','Epic'],place:'left',hpos:'low',ethos:'dramatic, glamorous full-length styling with gilded accents',
   s:{brand:'GALA',tagline:'THE AWARDS ISSUE',issue:'',date:'MARCH 2027',price:'$11.99',url:'',subject:'a model in a dramatic pose on a red-carpeted staircase, her train cascading behind her',wardrobe:'a crimson satin gown with a plunging back and diamond drop earrings',setting:'a grand opera house foyer',headline:'Night of Nights',lines:['The 20 gowns we cannot forget','Jewels of the evening','Inside the after-parties'],badge:'',bshape:'none'}}),
- objet:G({n:'Accessories & Jewelry',k:'Bags, shoes & jewels',ph:'luxury accessories and jewelry magazine',font:'roman',pos:'top',mcase:'upper',frame:'none',pal:['#14201c','#2a4a3d','#f1e6cf','#d4af37'],type:'object',framing:'hs',pose:'direct',light:'beauty',lens:'100',grade:'muted',mood:['Luxurious'],place:'left',hpos:'low',ethos:'a jewel-like still life with rich color and precise reflections',
-  s:{brand:'OBJET',tagline:'THE ACCESSORIES ISSUE',issue:'',date:'NOVEMBER 2027',price:'$12',url:'',subject:'a sculptural gold chain necklace and a structured leather handbag arranged on a stone plinth',wardrobe:'brushed gold, croc-embossed leather and polished stone',setting:'a deep green seamless backdrop with a soft shadow',headline:'Small Luxuries',lines:['The 12 bags worth the investment','Jewelry to wear every day','Shoes: the new classics'],badge:'',bshape:'none'}}),
- croquis:G({n:'Fashion Illustration',k:'Illustrated cover',ph:'fashion magazine with an illustrated cover',font:'elegant',pos:'top',mcase:'upper',frame:'none',pal:['#f6ece0','#ecd9c5','#1d1a17','#d6336c'],type:'illus',medium:'gouache',framing:'full',pose:'direct',light:'strobe',lens:'50',grade:'pop',mood:['Playful','Luxurious'],place:'left',hpos:'low',ethos:'an expressive hand-painted figure with plenty of white space',
-  s:{brand:'CROQUIS',tagline:'THE ILLUSTRATED ISSUE',issue:'',date:'DECEMBER 2027',price:'$9.99',url:'',subject:'an elongated fashion figure in a sweeping coat with bold, fluid brush strokes',wardrobe:'rose pink and charcoal washes with confident gestural lines',setting:'a warm cream paper background',headline:'Drawn to Style',lines:['Sketchbooks from the runway','The illustrators redefining fashion'],badge:'',bshape:'none'}}),
  zine:G({n:'Indie Fashion Zine',k:'Thrifted & DIY',ph:'independent fashion zine',font:'condensed',pos:'bleed',mcase:'upper',frame:'none',pal:['#f3ede0','#e8e0cf','#2540ff','#ff4f2e'],type:'group',framing:'half',pose:'laugh',light:'flash',lens:'35',grade:'pop',mood:['Playful','Rebellious'],place:'right',hpos:'low',ethos:'DIY collage energy, clashing color and oversized type',
   s:{brand:'THRIFT',tagline:'issue zero',issue:'',date:'FALL 2027',price:'$12',url:'',subject:'three friends in clashing thrifted outfits posing on a laundromat counter',wardrobe:'vintage band tees, mismatched prints and bold costume jewelry',setting:'a fluorescent-lit laundromat',headline:'Secondhand First',lines:['The best vintage stores in 10 cities','Make it yourself: 5 easy remakes'],badge:'',bshape:'none'}}),
  custom:G({n:'Blank Canvas',k:'Start from scratch',ph:'fashion',font:'didone',pos:'top',mcase:'upper',frame:'none',pal:['#2a2a2e','#141416','#ffffff','#ff5236'],type:'person',framing:'hs',pose:'direct',light:'window',lens:'85',grade:'highkey',mood:[],place:'left',hpos:'low',ethos:'a clear hierarchy and one strong image',
@@ -387,10 +384,35 @@ const IDEAS={
  lines:['The 10 trends shaping 2027','Inside the atelier behind the buzz','How to build a capsule wardrobe','The new rules of style','Meet the designers redefining craft','The big interview']
 };
 const WARDLBL={person:'Styling & wardrobe',group:'Styling & wardrobe',object:'Materials & finish',nature:'Season & weather',place:'Materials & details',illus:'Visual motifs'};
+const ROSTER={F:[
+ ['Amara','a Black woman in her late twenties with a tapered natural crop, deep brown skin and high cheekbones'],
+ ['Sofia','a Mediterranean woman in her early thirties with long dark wavy hair, olive skin and warm hazel eyes'],
+ ['Mei','an East Asian woman in her mid-twenties with a sleek black bob, porcelain skin and defined brows'],
+ ['Zara','a South Asian woman in her late twenties with long glossy dark hair, golden-brown skin and expressive dark eyes'],
+ ['Elena','a fair-skinned woman in her thirties with a jaw-length platinum-blonde bob and pale blue eyes'],
+ ['Camila','a Latina woman in her mid-twenties with voluminous dark curls, warm tan skin and light freckles'],
+ ['Nadia','a Middle Eastern woman in her early thirties with thick dark hair in a low bun, olive skin and strong brows'],
+ ['Freya','a tall Scandinavian woman in her mid-twenties with straight strawberry-blonde hair, light skin and subtle freckles'],
+ ['Imani','a woman in her forties with short silver-grey hair, medium brown skin and expressive eyes'],
+ ['Aiko','an elegant Japanese woman in her sixties with silver hair swept back, fine features and luminous skin']],
+M:[
+ ['Marcus','a Black man in his late twenties with a fade haircut, deep brown skin, a defined jaw and a trimmed beard'],
+ ['Rafael','a Latino man in his early thirties with dark slicked-back hair, warm tan skin and light stubble'],
+ ['Kai','a mixed-heritage man in his mid-twenties with tousled curly hair, golden skin and a lean athletic build'],
+ ['Arjun','a South Asian man in his early thirties with thick dark hair, brown skin, strong brows and a groomed beard'],
+ ['Jonas','a tall fair-skinned man in his late twenties with swept-back blond hair and sharp blue eyes'],
+ ['Hiro','an East Asian man in his mid-twenties with a textured black undercut, smooth skin and a calm gaze'],
+ ['Idris','a man in his thirties with a shaved head, dark skin, high cheekbones and a broad athletic frame'],
+ ['Mateo','a Mediterranean man in his forties with salt-and-pepper hair, olive skin and a warm half-smile'],
+ ['Callum','a ginger-haired man in his late twenties with light skin, freckles and a lean build'],
+ ['Omar','a Middle Eastern man in his thirties with dark wavy hair, olive skin and a neatly groomed beard']]};
+const rosterGet=id=>{if(!id)return null;const[g,i]=id.split(':');const r=ROSTER[g]&&ROSTER[g][+i];return r?{n:r[0],a:r[1]}:null};
+function rosterSubject(){const A=rosterGet(S.mA),B=S.type==='group'?rosterGet(S.mB):null;
+ if(!A&&!B)return;S.subject=A&&B?`${A.a}, standing together with ${B.a}`:(A||B).a;dirty.subject=true}
 /* ---------- state ---------- */
 const CONTENT=['brand','tagline','issue','date','price','url','subject','wardrobe','setting','headline','lines','badge','bshape'];
 const dirty={};
-const base=()=>({model:'nb3',genre:'haute',brand:'',tagline:'',issue:'',date:'',price:'',url:'',type:'person',subject:'',wardrobe:'',pose:'direct',framing:'half',setting:'',refs:[],light:'beauty',lens:'85',grade:'highkey',medium:'vec',mood:[],accent:'#b3202a',font:'didone',pos:'overlap',mcase:'upper',mcolor:'auto',tab:false,frame:'none',headline:'',hsize:'big',hpos:'low',lines:['',''],place:'both',badge:'',bshape:'none',aspect:'3:4',res:'2K',surface:'flat',detail:'standard',barcode:true,showDate:true,showPrice:true,showUrl:false,layered:false,tabId:'brief'});
+const base=()=>({mA:'',mB:'',model:'nb3',genre:'haute',brand:'',tagline:'',issue:'',date:'',price:'',url:'',type:'person',subject:'',wardrobe:'',pose:'direct',framing:'half',setting:'',refs:[],light:'beauty',lens:'85',grade:'highkey',medium:'vec',mood:[],accent:'#b3202a',font:'didone',pos:'overlap',mcase:'upper',mcolor:'auto',tab:false,frame:'none',headline:'',hsize:'big',hpos:'low',lines:['',''],place:'both',badge:'',bshape:'none',aspect:'3:4',res:'2K',surface:'flat',detail:'standard',barcode:true,showDate:true,showPrice:true,showUrl:false,layered:false,tabId:'brief'});
 let S=base();
 function applyGenre(id,force){
  const g=GENRES[id];S.genre=id;
@@ -546,7 +568,7 @@ function jsonOut(s){const d=derive(s),f=d.f,L=get(LIGHT,s.light),o={};
  const clean=x=>{Object.keys(x).forEach(k=>{if(x[k]===''||x[k]==null||(Array.isArray(x[k])&&!x[k].length))delete x[k]});return x};
  o.target_model=MODELS[s.model].n;o.deliverable=`${d.g.ph?d.g.ph.replace(/ magazine$/,'')+' ':''}magazine cover`;
  o.settings=clean({aspect_ratio:s.aspect,resolution:s.res,thinking_level:MODELS[s.model].think?'high':'',presentation:get(SURF,s.surface).p});
- o.scene=clean({[d.ill?'artwork':'subject']:s.subject.trim(),pose:d.isP?(POSE.find(p=>p.k===s.pose)||{}).p:'',[d.isP?'styling':'details']:s.wardrobe.trim(),setting:s.setting.trim(),framing:FRP[s.framing][s.type==='group'?'person':s.type],mood:d.moods});
+ const rn=[rosterGet(s.mA),s.type==='group'?rosterGet(s.mB):null].filter(Boolean).map(x=>x.n);o.scene=clean({model_roster:rn,[d.ill?'artwork':'subject']:s.subject.trim(),pose:d.isP?(POSE.find(p=>p.k===s.pose)||{}).p:'',[d.isP?'styling':'details']:s.wardrobe.trim(),setting:s.setting.trim(),framing:FRP[s.framing][s.type==='group'?'person':s.type],mood:d.moods});
  if(d.ill)o.medium=get(MEDIUM,s.medium).p;else o.photography={lighting:!d.isP&&L.pn?L.pn:L.p,lens:get(LENS,s.lens).p,color_grade:get(GRADE,s.grade).p};
  const rf=s.refs.filter(x=>x.d.trim());if(rf.length)o.references=rf.map(x=>({shows:x.d.trim(),use_for:x.r}));
  const ty={masthead:clean({text:d.brand,font:f.name,color:d.mh,position:get(MPOS,s.pos).p,tab_color:s.tab?d.acc:''}),tagline:s.tagline.trim()||undefined,frame:s.frame!=='none'?d.fr.p:undefined};
@@ -646,8 +668,9 @@ function buildChips(){
  $('#togs').innerHTML=[['barcode','Barcode'],['showDate','Date'],['showPrice','Price'],['showUrl','Website'],['layered','Editable text layers']].map(([k,l])=>`<label><input type="checkbox" data-tog="${k}"> ${l}</label>`).join('');
  $('#pills').innerHTML=[0,1,2,3,4,5].map(i=>`<button data-go="${i}" aria-label="Chapter ${i+1}"></button>`).join('');
 }
+function rosterOpts(ph){const o=(g,l)=>`<optgroup label="${l}">${ROSTER[g].map((r,i)=>`<option value="${g}:${i}">${r[0]}</option>`).join('')}</optgroup>`;return`<option value="">${ph}</option>`+o('F','Female models')+o('M','Male models')}
 function linesUI(){const el=$('#lines');el.innerHTML=S.lines.map((l,i)=>`<div class="lineRow"><input class="in" data-line="${i}" value="${esc(l).replace(/"/g,'&quot;')}" placeholder="Cover line ${i+1}"><button data-rm="${i}" aria-label="Remove line">×</button></div>`).join('');$('#lnCount').textContent=`(${S.lines.filter(x=>x.trim()).length}/6)`}
-function refsUI(){$('#refs').innerHTML=S.refs.map((r,i)=>`<div class="refRow"><select class="in" data-rr="${i}">${[['identity','Face'],['outfit','Outfit'],['style','Style'],['layout','Layout'],['product','Product']].map(([k,l])=>`<option value="${k}"${r.r===k?' selected':''}>${l}</option>`).join('')}</select><input class="in" data-rd="${i}" value="${esc(r.d).replace(/"/g,'&quot;')}" placeholder="e.g. a woman in a red coat"><button data-rrm="${i}" style="border:0;background:none;color:var(--faint);font-size:16px">×</button></div>`).join('')}
+function refsUI(){$('#refs').innerHTML=S.refs.map((r,i)=>`<div class="refRow"><select class="in" data-rr="${i}">${[['identity','Face'],['outfit','Outfit'],['style','Style'],['layout','Layout'],['product','Accessory']].map(([k,l])=>`<option value="${k}"${r.r===k?' selected':''}>${l}</option>`).join('')}</select><input class="in" data-rd="${i}" value="${esc(r.d).replace(/"/g,'&quot;')}" placeholder="e.g. a woman in a red coat"><button data-rrm="${i}" style="border:0;background:none;color:var(--faint);font-size:16px">×</button></div>`).join('')}
 function swatches(){const g=GENRES[S.genre],c=[...new Set([g.pal[3],g.pal[2],'#E1251B','#FFCC00','#2540FF','#F4C27A','#FFFFFF'].map(x=>x.toUpperCase()))];
  $('#swatches').innerHTML=c.map(h=>`<button class="chip" data-acc="${h}" aria-pressed="${S.accent.toUpperCase()===h}" style="padding:5px 9px"><i class="dot" style="background:${h}"></i>${h}</button>`).join('')+`<label class="chip" style="cursor:pointer"><input type="color" value="${S.accent}" data-accpick style="width:16px;height:16px;border:0;padding:0;background:none">Custom</label>`;$('#accHex').textContent=S.accent.toUpperCase()}
 function syncControls(){
@@ -661,7 +684,7 @@ function syncControls(){
  $$('[data-ph]').forEach(e=>e.classList.toggle('hide',ill));$$('[data-il]').forEach(e=>e.classList.toggle('hide',!ill));
  $('#poseBox').classList.toggle('hide',!isP);
  $$('#cPose .chip').forEach(b=>{const p=POSE.find(x=>x.k===b.dataset.v);b.classList.toggle('hide',S.type==='group'&&!p.g)});
- $('#lblWard').textContent=WARDLBL[S.type];
+ $('#lblWard').textContent=WARDLBL[S.type];$('#selA').value=S.mA||'';$('#selB').value=S.mB||'';$('#selB').classList.toggle('hide',S.type!=='group');$('#selA').setAttribute('aria-label',S.type==='group'?'Model 1':'Model');
  $$('#cMcol .chip i').forEach((e,i)=>e.style.background=['',"#fff","#111",S.accent][i]||GENRES[S.genre].pal[2]);
  $$('#cMcol .chip')[0].querySelector('i').style.background=GENRES[S.genre].pal[2];
  swatches();
@@ -777,7 +800,7 @@ const joinAll=()=>cur.map(c=>cur.length>1?`### ${c.t}\n${c.x}`:c.x).join('\n\n')
 function setKey(k,v,multi){const dk=k;
  if(multi){const a=S[k],i=a.indexOf(v);if(i>-1)a.splice(i,1);else{a.push(v);if(a.length>multi)a.shift()}}
  else S[k]=v;
- if(k==='type'){const ok=POSE.find(p=>p.k===S.pose);if(S.type==='group'&&ok&&!ok.g)S.pose='direct'}
+ if(k==='type'){rosterSubject();const ok=POSE.find(p=>p.k===S.pose);if(S.type==='group'&&ok&&!ok.g)S.pose='direct'}
  if(k==='pos'&&v==='overlap'&&!['person','group','nature'].includes(S.type))toast('Overlap works best with a person or animal');
 }
 document.addEventListener('click',e=>{
@@ -825,6 +848,7 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.dataset.rd!==undefined){S.refs[+t.dataset.rd].d=t.value;render()}
  else if(t.dataset.accpick!==undefined){S.accent=t.value;render()}});
 document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='selA'||t.id==='selB'){S[t.id==='selA'?'mA':'mB']=t.value;rosterSubject();render();return}
  if(t.dataset.tog){if(t.dataset.tog==='tab')S.tab=t.checked;else S[t.dataset.tog]=t.checked;render()}
  else if(t.dataset.rr!==undefined){S.refs[+t.dataset.rr].r=t.value;render()}});
 document.addEventListener('keydown',e=>{
@@ -832,7 +856,7 @@ document.addEventListener('keydown',e=>{
  if(e.altKey&&/^[1-8]$/.test(e.key)){e.preventDefault();S.tabId=TABS[+e.key-1][0];render()}});
 (()=>{const r=$('#rail');let d=0,x=0,sl=0;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=1;x=e.clientX;sl=r.scrollLeft});window.addEventListener('pointerup',()=>d=0);r.addEventListener('pointermove',e=>{if(d&&Math.abs(e.clientX-x)>4){r.scrollLeft=sl-(e.clientX-x)}})})();
 /* ---------- init ---------- */
-buildChips();
+buildChips();$('#selA').innerHTML=rosterOpts('Model 1: custom');$('#selB').innerHTML=rosterOpts('Model 2: none');
 const saved=load();
 if(saved&&saved.genre){S=Object.assign(base(),saved);CONTENT.forEach(k=>dirty[k]=true)}else applyGenre('haute',true);
 if(!Array.isArray(S.lines))S.lines=['',''];if(!Array.isArray(S.refs))S.refs=[];
