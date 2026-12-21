@@ -17,7 +17,7 @@ body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);overflow:h
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.app{display:grid;grid-template-rows:58px 1fr;height:100dvh}
+.app{display:grid;grid-template-rows:58px minmax(0,1fr);height:100dvh;overflow:hidden}
 /* top bar */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);background:rgba(9,9,10,.9);backdrop-filter:blur(10px);z-index:20}
 .logo{display:flex;align-items:baseline;gap:10px}
@@ -32,10 +32,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;box-shadow:0 8px 26px -8px var(--acc)}
 .btn.pri:hover{filter:brightness(1.1)}
 /* layout */
-.main{display:grid;grid-template-columns:minmax(380px,440px) minmax(0,1fr) minmax(400px,480px);min-height:0}
+.main{height:100%;display:grid;grid-template-columns:minmax(380px,440px) minmax(0,1fr) minmax(400px,480px);min-height:0}
 .col{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
 .build{border-right:1px solid var(--line);background:var(--panel)}
-.out{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+.out{overflow:hidden;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
 .prog{position:sticky;top:0;z-index:5;background:rgba(15,15,17,.95);backdrop-filter:blur(8px);padding:14px 20px 12px;border-bottom:1px solid var(--line)}
 .prog .pills{display:flex;gap:6px;margin-top:10px}
 .prog .pills button{flex:1;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.1);padding:0;transition:.3s}
@@ -149,7 +149,7 @@ linear-gradient(#777,#777) 100% calc(100% - 12px)/10px 1px no-repeat,linear-grad
 .tabs button sup{font:500 9px var(--mono);margin-right:4px;color:var(--faint)}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
-.obody{flex:1;min-height:0;overflow:auto;padding:16px 18px 90px;display:grid;gap:14px;align-content:start;scrollbar-width:thin}
+.obody{flex:1;min-height:0;overflow:auto;padding:16px 18px 90px;display:grid;grid-auto-rows:max-content;gap:14px;align-content:start;scrollbar-width:thin}
 .setrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 11px var(--mono);color:var(--dim)}
 .setrow b{padding:4px 8px;border:1px solid var(--line2);border-radius:6px;color:var(--ink);font-weight:500}
 .why{font-size:12.5px;color:var(--dim);line-height:1.5}
@@ -290,7 +290,7 @@ const ASPECTS=['3:4','4:5','9:16'].map(k=>({k,l:k}));
 const RES=[{k:'1K',l:'1K draft'},{k:'2K',l:'2K'}];
 const SURF=O({flat:{l:'Flat artwork',p:'a flat, straight-on, full-bleed digital cover file with no mockup and no perspective',s:'flat full-bleed artwork'},glossy:{l:'Glossy print',p:'a straight-on scan of a printed cover on glossy coated stock with a faint sheen',s:'scan of a glossy printed cover'},matte:{l:'Matte paper',p:'a straight-on scan of a cover printed on uncoated matte stock with fine paper tooth',s:'scan of a matte printed cover'},news:{l:'Newsprint',p:'a straight-on scan of a cover printed on newsprint with slightly soft ink',s:'scan of a newsprint cover'},stand:{l:'Newsstand',p:'a photograph of the printed issue on a newsstand rack, the cover fully visible and square to the camera',s:'photo of the issue on a newsstand'},hand:{l:'In hand',p:'a photograph of the printed issue held in one hand, slightly angled, cover fully legible',s:'photo of the issue held in hand'},table:{l:'Top-down table',p:'a top-down photograph of the printed issue lying on a marble table with a soft shadow',s:'top-down photo of the issue on marble'}});
 const MODELS={nb3:{n:'Nano Banana 3',cap:6,think:true,layers:true},pro:{n:'Nano Banana Pro',cap:6},nb2:{n:'Nano Banana 2',cap:4}};
-const TABS=[['brief','Brief','Narrative prompt in layered order: model, outfit, pose, setting, light, then each text block quoted with its role and a HEX color.'],
+const TABS=[['brief','Brief','A short, plain description of the cover. Paste it straight into Gemini.'],
  ['director','Director','Labeled sections. Easy to scan and tweak between shoots.'],
  ['json','JSON','Structured spec. Keeps a series consistent; paste the whole block as the prompt.'],
  ['variants','Variants','Three versions of the same cover with a different pose and outfit each.']];
@@ -714,7 +714,7 @@ function renderOutput(){
  cur=cardsFor(t[0]);const M=MODELS[S.model];
  const multi=cur.length>1,hh=health(S);
  const showDet=false;
- let h=`<div class="setrow">Set in Gemini: <b>${S.aspect}</b><b>${S.res}</b>${M.think?'<b>Thinking: High</b>':''}<b>Upscale last</b></div>`;
+ let h=`<div class="setrow">Set in Gemini: <b>${S.aspect}</b><b>${S.res}</b></div>`;
  h+=`<div class="why">${t[2]}</div>`;
  if(showDet)h+=`<div class="sub"><span class="lbl" style="margin:0">Detail</span><div class="chips" id="detRow">${['compact','standard','rich'].map(k=>`<button class="chip" data-det="${k}" aria-pressed="${S.detail===k}">${cap1(k)}</button>`).join('')}</div></div>`;
  h+=cur.map((c,i)=>{const w=words(c.x);return`<div class="card"><header><span>${esc(c.t)}</span><span class="m"><span>${w} words · ${c.x.length} chars</span><button class="btn" data-copy="${i}" style="padding:4px 9px">Copy</button></span></header><pre>${hl(c.x,c.k||t[0])}</pre>${c.n?`<div class="note">${esc(c.n)}</div>`:''}</div>`}).join('');
