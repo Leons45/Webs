@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Masthead — Fashion Magazine Cover Prompt Atelier for Nano Banana</title>
+<title>Masthead — Fashion Cover Prompt Studio</title>
 <meta name="description" content="Build fashion-magazine-cover prompts for Nano Banana in eight formats: brief, director, JSON, layout-first, clean plate, compact, variants and refine.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5236'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' font-family='serif' font-weight='900' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,84 +202,39 @@ dialog .db{padding:12px 18px 18px;overflow:auto;max-height:60vh;display:grid;gap
  <div class="seg" id="models" role="group" aria-label="Target model"></div>
  <div class="tools">
   <button class="btn" id="bShuffle" title="Random genre + sample issue">⟳ Shuffle</button>
-  <button class="btn" id="bSave" title="Save snapshot">Save</button>
-  <button class="btn" id="bHist">History</button>
   <button class="btn" id="bShare">Share link</button>
   <button class="btn" id="bReset">Reset</button>
  </div>
 </header>
 <div class="main">
  <aside class="col build show" id="pBuild">
-  <div class="prog"><h2><span>Build your cover</span><span id="progTxt">1 / 6</span></h2><div class="pills" id="pills"></div></div>
-
-  <section class="chap open" data-c="0"><header><span class="num">01</span><div><h3>Brand &amp; genre</h3><div class="sum" id="sum0"></div></div><span class="chev">›</span></header>
+  <div class="prog"><h2><span>Build your cover</span><span id="progTxt">1 / 3</span></h2><div class="pills" id="pills"></div></div>
+  <section class="chap open" data-c="0"><header><span class="num">01</span><div><h3>Magazine</h3><div class="sum" id="sum0"></div></div><span class="chev">›</span></header>
    <div class="body"><div><div class="inner">
-    <div><div class="lbl"><span>Fashion style</span><span class="r"><button class="ico" id="bSample">LOAD SAMPLE ISSUE</button></span></div>
+    <div><div class="lbl"><span>Fashion style</span></div>
      <div class="railw"><button class="railbtn l" data-rail="-1" aria-label="Scroll left">‹</button><div class="rail" id="rail"></div><button class="railbtn r" data-rail="1" aria-label="Scroll right">›</button></div></div>
-    <div><div class="lbl"><span>Masthead name</span></div><input class="in" data-bind="brand" maxlength="30" placeholder="Your own or a fictional brand"></div>
-    <div><div class="lbl"><span>Tagline <i style="opacity:.6">optional</i></span></div><input class="in" data-bind="tagline" maxlength="44" placeholder="THE FASHION ISSUE"></div>
-    <div class="row2"><div><div class="lbl"><span>Issue date</span></div><input class="in" data-bind="date" placeholder="JANUARY 2027"></div><div><div class="lbl"><span>Issue no.</span></div><input class="in" data-bind="issue" placeholder="No. 214"></div></div>
-    <div class="row2"><div><div class="lbl"><span>Price</span></div><input class="in" data-bind="price" placeholder="$9.99"></div><div><div class="lbl"><span>Website</span></div><input class="in" data-bind="url" placeholder="brand.com"></div></div>
-    <button class="next" data-next>Cover star ›</button>
+    <div><div class="lbl"><span>Magazine name</span></div><input class="in" data-bind="brand" maxlength="30" placeholder="Your own or a fictional brand"></div>
+    <button class="next" data-next>Model &amp; look ›</button>
    </div></div></div></section>
-
-  <section class="chap" data-c="1"><header><span class="num">02</span><div><h3>Cover model &amp; styling</h3><div class="sum" id="sum1"></div></div><span class="chev">›</span></header>
+  <section class="chap" data-c="1"><header><span class="num">02</span><div><h3>Model &amp; look</h3><div class="sum" id="sum1"></div></div><span class="chev">›</span></header>
    <div class="body"><div><div class="inner">
-    <div><div class="lbl"><span>Cover subject</span></div><div class="chips" data-key="type" id="cType"></div></div>
-    <div><div class="lbl"><span>Model roster</span><span class="r">fictional personas · fixed looks</span></div><div class="row2"><select class="in" id="selA" aria-label="Model 1"></select><select class="in" id="selB" aria-label="Model 2"></select></div></div>
-    <div><div class="lbl"><span>Subject</span><span class="r"><button class="ico" data-idea="subject">↻ IDEA</button></span></div><textarea class="in" rows="2" data-bind="subject" placeholder="Who or what is on the cover?"></textarea></div>
-    <div><div class="lbl"><span id="lblWard">Styling &amp; wardrobe</span><span class="r"><button class="ico" data-idea="wardrobe">↻ IDEA</button></span></div><input class="in" data-bind="wardrobe" placeholder="Outfit, materials or details"></div>
-    <div id="poseBox"><div class="lbl"><span>Pose</span></div><div class="chips" data-key="pose" id="cPose"></div></div>
-    <div><div class="lbl"><span>Framing</span></div><div class="chips" data-key="framing" id="cFraming"></div></div>
-    <div><div class="lbl"><span>Setting / backdrop</span><span class="r"><button class="ico" data-idea="setting">↻ IDEA</button></span></div><input class="in" data-bind="setting" placeholder="Where is it?"></div>
-    <div><div class="lbl"><span>Reference images</span><span class="r"><button class="ico" id="bRef">+ ADD</button></span></div><div id="refs"></div><div class="why" style="font-size:11.5px;color:var(--faint)">Describe what each reference shows. No numbering needed.</div></div>
-    <button class="next" data-next>Look ›</button>
+    <div><div class="lbl"><span>Model</span></div><div class="row2"><select class="in" id="selA" aria-label="Model"></select><select class="in" id="selB" aria-label="Second model"></select></div></div>
+    <div><div class="lbl"><span>Pose</span></div><div class="chips" data-key="pose" id="cPose"></div></div>
+    <div><div class="lbl"><span>Shot</span></div><div class="chips" data-key="framing" id="cShot"></div></div>
+    <div><div class="lbl"><span>Outfit</span></div><div class="chips" id="cOutfit"></div><input class="in" data-bind="wardrobe" placeholder="Or type your own outfit" style="margin-top:10px"></div>
+    <button class="next" data-next>Cover text ›</button>
    </div></div></div></section>
-
-  <section class="chap" data-c="2"><header><span class="num">03</span><div><h3>Look &amp; light</h3><div class="sum" id="sum2"></div></div><span class="chev">›</span></header>
+  <section class="chap" data-c="2"><header><span class="num">03</span><div><h3>Cover text</h3><div class="sum" id="sum2"></div></div><span class="chev">›</span></header>
    <div class="body"><div><div class="inner">
-    <div data-ph><div class="lbl"><span>Lighting</span></div><div class="chips" data-key="light" id="cLight"></div></div>
-    <div data-ph><div class="lbl"><span>Lens</span></div><div class="chips" data-key="lens" id="cLens"></div></div>
-    <div class="hide" data-il><div class="lbl"><span>Illustration medium</span></div><div class="chips" data-key="medium" id="cMedium"></div></div>
-    <div data-ph><div class="lbl"><span>Color grade</span></div><div class="chips" data-key="grade" id="cGrade"></div></div>
-    <div><div class="lbl"><span>Mood <i style="opacity:.6">up to 3</i></span></div><div class="chips" data-key="mood" data-multi="3" id="cMood"></div></div>
-    <div><div class="lbl"><span>Accent color</span><span class="r" id="accHex"></span></div><div class="chips" id="swatches"></div></div>
-    <button class="next" data-next>Typography ›</button>
-   </div></div></div></section>
-
-  <section class="chap" data-c="3"><header><span class="num">04</span><div><h3>Masthead &amp; type</h3><div class="sum" id="sum3"></div></div><span class="chev">›</span></header>
-   <div class="body"><div><div class="inner">
-    <div><div class="lbl"><span>Masthead typeface</span></div><div class="chips" data-key="font" id="cFont"></div></div>
-    <div><div class="lbl"><span>Masthead position</span></div><div class="chips" data-key="pos" id="cPos"></div></div>
-    <div class="row2"><div><div class="lbl"><span>Case</span></div><div class="chips" data-key="mcase" id="cCase"></div></div><div><div class="lbl"><span>Color</span></div><div class="chips" data-key="mcolor" id="cMcol"></div></div></div>
-    <div class="tog"><label><input type="checkbox" data-tog="tab"> Color tab behind masthead</label></div>
-    <div><div class="lbl"><span>Border frame</span></div><div class="chips" data-key="frame" id="cFrame"></div></div>
-    <button class="next" data-next>Cover copy ›</button>
-   </div></div></div></section>
-
-  <section class="chap" data-c="4"><header><span class="num">05</span><div><h3>Cover copy</h3><div class="sum" id="sum4"></div></div><span class="chev">›</span></header>
-   <div class="body"><div><div class="inner">
-    <div><div class="lbl"><span>Headline</span><span class="r"><button class="ico" data-idea="headline">↻ IDEA</button></span></div><input class="in" data-bind="headline" placeholder="The New Elegance"></div>
-    <div class="row2"><div><div class="lbl"><span>Size</span></div><div class="chips" data-key="hsize" id="cHsize"></div></div><div><div class="lbl"><span>Position</span></div><div class="chips" data-key="hpos" id="cHpos"></div></div></div>
+    <div><div class="lbl"><span>Headline</span></div><input class="in" data-bind="headline" placeholder="The New Elegance"></div>
     <div><div class="lbl"><span>Cover lines <span id="lnCount"></span></span><span class="r"><button class="ico" id="bLine">+ ADD</button></span></div><div id="lines"></div></div>
-    <div><div class="lbl"><span>Cover lines placement</span></div><div class="chips" data-key="place" id="cPlace"></div></div>
-    <div class="row2"><div><div class="lbl"><span>Badge text</span></div><input class="in" data-bind="badge" placeholder="COLLECTOR'S ISSUE"></div><div><div class="lbl"><span>Badge shape</span></div><div class="chips" data-key="bshape" id="cBshape"></div></div></div>
-    <button class="next" data-next>Finish ›</button>
-   </div></div></div></section>
-
-  <section class="chap" data-c="5"><header><span class="num">06</span><div><h3>Format &amp; finish</h3><div class="sum" id="sum5"></div></div><span class="chev">›</span></header>
-   <div class="body"><div><div class="inner">
-    <div><div class="lbl"><span>Aspect ratio</span></div><div class="chips" data-key="aspect" id="cAspect"></div></div>
-    <div><div class="lbl"><span>Generate at</span></div><div class="chips" data-key="res" id="cRes"></div></div>
-    <div><div class="lbl"><span>Presentation</span></div><div class="chips" data-key="surface" id="cSurface"></div></div>
-    <div><div class="lbl"><span>Footer details</span></div><div class="tog" id="togs"></div></div>
+    <div><div class="lbl"><span>Format</span></div><div class="chips" data-key="aspect" id="cAspect"></div></div>
    </div></div></div></section>
  </aside>
 
  <main class="col stage" id="pStage">
   <div class="stnote">Layout preview · not the final image</div><div class="stnote2" id="arNote"></div>
   <div class="tilt" id="tiltBox"><div class="crop" id="crop"><div class="cover dev" id="cover"></div></div></div>
-  <div class="stbar"><button class="chip" id="tZones" aria-pressed="false">Zones</button><button class="chip" id="tSafe" aria-pressed="false">Safe margin</button></div>
  </main>
 
  <aside class="col out" id="pOut">
@@ -317,7 +272,7 @@ const FRP={closeup:{person:'a tight beauty close-up from the collarbones up',obj
  full:{person:'a full-length shot, head to toe, with breathing room around the figure',object:'a full hero shot with space around it',nature:'a wide frame',place:'a wide frame',illus:'a full-scene composition'},
  wide:{person:'an environmental wide shot with the subject smaller in the scene',object:'a wide scene showing the object in context',nature:'an expansive panoramic frame',place:'an expansive panoramic frame',illus:'an expansive scene'},
  flat:{person:'a high overhead angle looking down at the subject',object:'a top-down flat lay',nature:'a drone-style overhead view',place:'a top-down overhead view',illus:'a flat, top-down composition'}};
-const POSE=O({direct:{l:'Direct gaze',p:'looking straight into the lens with a calm, confident expression',g:'looking straight into the lens together'},away:{l:'Glance away',p:'glancing away from the camera, relaxed',g:'glancing off-camera, relaxed'},laugh:{l:'Mid-laugh',p:'caught mid-laugh, genuine and unposed',g:'caught mid-laugh, genuine and unposed'},shoulder:{l:'Over shoulder',p:'looking back over one shoulder toward the camera'},profile:{l:'Profile',p:'in clean side profile'},walk:{l:'Walking',p:'walking toward the camera with an easy stride',g:'walking toward the camera in step'},seated:{l:'Seated',p:'seated and leaning slightly forward',g:'seated close together'},action:{l:'In action',p:'frozen mid-action with explosive energy',g:'frozen mid-action with explosive energy'},hand:{l:'Hand to face',p:'one hand lightly touching the jaw'}});
+const POSE=O({direct:{l:'Direct gaze',p:'looking straight into the lens with a calm, confident expression',g:'looking straight into the lens together'},away:{l:'Glance away',p:'glancing away from the camera, relaxed',g:'glancing off-camera, relaxed'},laugh:{l:'Mid-laugh',p:'caught mid-laugh, genuine and unposed',g:'caught mid-laugh, genuine and unposed'},shoulder:{l:'Over shoulder',p:'looking back over one shoulder toward the camera'},profile:{l:'Profile',p:'in clean side profile'},walk:{l:'Walking',p:'walking toward the camera with an easy stride',g:'walking toward the camera in step'},seated:{l:'Seated',p:'seated and leaning slightly forward',g:'seated close together'},hand:{l:'Hand to face',p:'one hand lightly touching the jaw'}});
 const LIGHT=O({beauty:{l:'Beauty dish',p:'a single beauty-dish key light with soft fill and crisp catchlights',s:'beauty-dish key light'},window:{l:'Window light',p:'soft, diffused window light from camera left',s:'soft window light'},golden:{l:'Golden hour',p:'low golden-hour sun with a warm rim light',s:'golden-hour light'},flash:{l:'Hard flash',p:'direct on-camera flash with hard shadows and an editorial edge',s:'hard direct flash'},rem:{l:'Moody key',p:'moody Rembrandt lighting with a triangle of light on the shadow cheek',pn:'a moody directional key light with deep, sculpted shadows',s:'moody key light'},neon:{l:'Neon gel',p:'neon gel lighting in magenta and cyan with colored rim light',s:'neon gel lighting'},overcast:{l:'Overcast',p:'soft overcast daylight, even and shadowless',s:'soft overcast light'},strobe:{l:'High-key strobe',p:'clean high-key studio strobes with minimal shadow',s:'high-key strobes'}});
 const LENS=O({'85':{l:'85mm',p:'an 85mm lens at f/1.8 with shallow depth of field'},'50':{l:'50mm',p:'a 50mm lens at f/2 with natural perspective'},'35':{l:'35mm',p:'a 35mm lens at f/2.8 with documentary perspective'},'24':{l:'24mm wide',p:'a 24mm wide-angle lens with deep focus'},'100':{l:'100mm macro',p:'a 100mm macro lens with a razor-thin focus plane'},mf:{l:'Medium format',p:'a medium-format camera with an 80mm lens and rich tonal range'},tele:{l:'70–200mm',p:'a 70-200mm telephoto at f/2.8 with compressed perspective'}});
 const GRADE=O({warm:{l:'Warm film',p:'warm Portra-style film tones with fine grain'},highkey:{l:'High-key clean',p:'clean high-key color with soft contrast'},teal:{l:'Teal & orange',p:'deep teal shadows and warm orange highlights'},mono:{l:'Monochrome',p:'rich black-and-white with deep contrast'},pastel:{l:'Soft pastel',p:'a soft pastel palette with gentle contrast'},pop:{l:'Saturated pop',p:'bold saturated color with punchy contrast'},muted:{l:'Muted earth',p:'a muted, earthy palette with natural contrast'},grit:{l:'Gritty film',p:'a gritty documentary film look with heavy grain and hard contrast'}});
@@ -331,18 +286,14 @@ const HSIZE=O({big:{l:'Big',p:'large'},mid:{l:'Medium',p:'medium-sized'},sm:{l:'
 const HPOS=O({low:{l:'Lower-left',p:'in the lower left of the cover'},ctr:{l:'Bottom center',p:'centered low on the cover, above the footer'}});
 const PLACE=O({left:{l:'Left column',p:'in a left-aligned column on the left side'},right:{l:'Right column',p:'in a right-aligned column on the right side'},both:{l:'Both sides',p:'split between a left column and a right column'},bottom:{l:'Bottom band',p:'in a band across the lower part of the cover'}});
 const BSHAPE=O({none:{l:'None'},burst:{l:'Starburst',p:'a starburst sticker'},circle:{l:'Round',p:'a round sticker'},rib:{l:'Ribbon',p:'a diagonal corner ribbon'}});
-const ASPECTS=['3:4','4:5','2:3','9:16','16:9','1:1'].map(k=>({k,l:k}));
+const ASPECTS=['3:4','4:5','9:16'].map(k=>({k,l:k}));
 const RES=[{k:'1K',l:'1K draft'},{k:'2K',l:'2K'}];
 const SURF=O({flat:{l:'Flat artwork',p:'a flat, straight-on, full-bleed digital cover file with no mockup and no perspective',s:'flat full-bleed artwork'},glossy:{l:'Glossy print',p:'a straight-on scan of a printed cover on glossy coated stock with a faint sheen',s:'scan of a glossy printed cover'},matte:{l:'Matte paper',p:'a straight-on scan of a cover printed on uncoated matte stock with fine paper tooth',s:'scan of a matte printed cover'},news:{l:'Newsprint',p:'a straight-on scan of a cover printed on newsprint with slightly soft ink',s:'scan of a newsprint cover'},stand:{l:'Newsstand',p:'a photograph of the printed issue on a newsstand rack, the cover fully visible and square to the camera',s:'photo of the issue on a newsstand'},hand:{l:'In hand',p:'a photograph of the printed issue held in one hand, slightly angled, cover fully legible',s:'photo of the issue held in hand'},table:{l:'Top-down table',p:'a top-down photograph of the printed issue lying on a marble table with a soft shadow',s:'top-down photo of the issue on marble'}});
 const MODELS={nb3:{n:'Nano Banana 3',cap:6,think:true,layers:true},pro:{n:'Nano Banana Pro',cap:6},nb2:{n:'Nano Banana 2',cap:4}};
-const TABS=[['brief','Brief','Narrative brief in layered order: purpose, subject, styling, setting, framing, light, camera, then each text block quoted with its role and a HEX color.'],
- ['director','Director','Labeled sections. Easy to scan, tweak, and reuse across issues of the same title.'],
+const TABS=[['brief','Brief','Narrative prompt in layered order: model, outfit, pose, setting, light, then each text block quoted with its role and a HEX color.'],
+ ['director','Director','Labeled sections. Easy to scan and tweak between shoots.'],
  ['json','JSON','Structured spec. Keeps a series consistent; paste the whole block as the prompt.'],
- ['layout','Layout-first','Every text element anchored to a zone with coordinates. Best for dense cover lines.'],
- ['plate','Clean plate','Generate the image with no text and clear zones, then set the type yourself for perfect spelling.'],
- ['compact','Compact','Short version for fast drafts and low thinking levels.'],
- ['variants','Variants','Three controlled variations of the same brief: portrait, environmental, bold graphic.'],
- ['refine','Refine','Follow-up messages with keep-clauses. One change per turn works best.']];
+ ['variants','Variants','Three versions of the same cover with a different pose and outfit each.']];
 /* genres: pal = [bg1,bg2,ink,accent] */
 const G=(o)=>o;
 const GENRES={
@@ -354,22 +305,14 @@ const GENRES={
   s:{brand:'LUMIERE',tagline:'THE BEAUTY ISSUE',issue:'',date:'MARCH 2027',price:'$8.99',url:'',subject:'a close-up of a model with dewy skin, glossy rose lips and a single gold lash accent',wardrobe:'a sheer silk collar and pearl earrings',setting:'a soft blush-pink seamless backdrop',headline:'Skin First',lines:['The 15 serums worth the splurge','Lip color for every mood','Inside the new clean-glow routine'],badge:'',bshape:'none'}}),
  street:G({n:'Street Style',k:'Youth & streetwear',ph:'street-style fashion magazine',font:'condensed',pos:'bleed',mcase:'upper',frame:'none',pal:['#e8e5df','#b8b2a6','#111111','#ff5a1f'],type:'person',framing:'full',pose:'walk',light:'flash',lens:'35',grade:'grit',mood:['Rebellious','Playful'],place:'right',hpos:'low',ethos:'candid, flash-lit energy with loud, oversized type',
   s:{brand:'KERB',tagline:'',issue:'',date:'APRIL 2027',price:'$7.99',url:'',subject:'a model crossing a rain-slick city crosswalk mid-stride behind oversized sunglasses',wardrobe:'an oversized tailored trench, chunky sneakers and a mini shoulder bag',setting:'a neon-lit Tokyo side street at dusk',headline:'Off Duty',lines:['The sneakers everyone is queuing for','Layering rules, broken','Street casting: faces of the season'],badge:'',bshape:'none'}}),
- gent:G({n:'Modern Menswear',k:"Men's fashion",ph:"men's fashion magazine",font:'condensed',pos:'top',mcase:'upper',frame:'none',pal:['#e9e9e6','#bdbdb8','#0f0f0f','#c8102e'],type:'person',framing:'half',pose:'seated',light:'window',lens:'50',grade:'highkey',mood:['Confident'],place:'left',hpos:'low',ethos:'clean, confident styling with tidy numbered cover lines',
+ gent:G({gender:'M',n:'Modern Menswear',k:"Men's fashion",ph:"men's fashion magazine",font:'condensed',pos:'top',mcase:'upper',frame:'none',pal:['#e9e9e6','#bdbdb8','#0f0f0f','#c8102e'],type:'person',framing:'half',pose:'seated',light:'window',lens:'50',grade:'highkey',mood:['Confident'],place:'left',hpos:'low',ethos:'clean, confident styling with tidy numbered cover lines',
   s:{brand:'GENTRY',tagline:'STYLE · GROOMING · LIFE',issue:'',date:'SEPTEMBER 2027',price:'$8.99',url:'',subject:'a sharp-jawed male model in his thirties with short dark hair and a relaxed half-smile, seated on a leather armchair',wardrobe:'a navy double-breasted suit, open-collar white shirt and a slim watch',setting:'a minimalist penthouse study with warm wood panels',headline:'The Suit, Reimagined',lines:['The 10 best watches under $5,000','Tailoring that actually fits','Weekend wardrobe, sorted'],badge:'',bshape:'none'}}),
  resort:G({n:'Resort & Summer',k:'Sun, sea & swim',ph:'summer resort fashion magazine',font:'script',pos:'top',mcase:'title',frame:'none',pal:['#f9e7c9','#f0b27a','#1f3a4d','#e2573b'],type:'person',framing:'half',pose:'laugh',light:'golden',lens:'50',grade:'warm',mood:['Playful','Luxurious'],place:'both',hpos:'low',ethos:'sun-drenched, breezy and aspirational with light cover lines',
   s:{brand:'Riviera',tagline:'the resort issue',issue:'',date:'JUNE 2027',price:'$9.99',url:'',subject:'a model laughing on a sailboat deck, hair whipping in the sea breeze',wardrobe:'a flowing white linen shirt-dress and tortoiseshell sunglasses',setting:'the Amalfi coast at golden hour',headline:'Salt & Sun',lines:['30 swimsuits for every shape','Packing the perfect resort bag','Where the stylish go this summer'],badge:'',bshape:'none'}}),
  bridal:G({n:'Bridal & Evening',k:'Weddings & gowns',ph:'bridal fashion magazine',font:'elegant',pos:'top',mcase:'upper',frame:'none',pal:['#f6f1ea','#e2d6c6','#2a211a','#a8822f'],type:'person',framing:'full',pose:'shoulder',light:'window',lens:'mf',grade:'warm',mood:['Intimate','Luxurious'],place:'left',hpos:'low',ethos:'soft, romantic light with refined, quiet typography',
   s:{brand:'ETERNELLE',tagline:'THE BRIDAL ISSUE',issue:'',date:'MAY 2027',price:'$10.99',url:'',subject:'a bride in a quiet moment, her veil lifting in the breeze',wardrobe:'a sculpted silk satin gown with a cathedral train',setting:'a sunlit marble staircase',headline:'Forever, Styled',lines:['The 25 gowns of the season','Designers to know now','Beauty for the big day'],badge:'',bshape:'none'}}),
- sport:G({n:'Athleisure',k:'Sport & performance',ph:'sportswear and performance fashion magazine',font:'grotesk',pos:'top',mcase:'upper',frame:'none',pal:['#0a1430','#1a3f93','#ffffff','#ff5a1f'],type:'person',framing:'half',pose:'action',light:'flash',lens:'tele',grade:'pop',mood:['Powerful','Epic'],place:'left',hpos:'low',ethos:'frozen motion, punchy color and bold stacked copy',
-  s:{brand:'KINETIC',tagline:'',issue:'',date:'AUGUST 2027',price:'$8.99',url:'',subject:'a model mid-stride in a high-energy city run, sweat droplets frozen in the air',wardrobe:'a fitted track set in cobalt and white with sleek running shoes',setting:'a floodlit stadium track at night',headline:'Faster',lines:['The new rules of athleisure','Gear that makes the difference','Inside a champion\'s wardrobe'],badge:'SEASON PREVIEW',bshape:'circle'}}),
- vintage:G({n:'Vintage 60s',k:'Retro revival',ph:'retro 1960s-inspired fashion magazine',font:'news',pos:'top',mcase:'title',frame:'none',pal:['#efe0c3','#d9b98a','#2b1a10','#c1272d'],type:'person',framing:'hs',pose:'away',light:'strobe',lens:'85',grade:'warm',mood:['Nostalgic','Playful'],place:'both',hpos:'low',ethos:'a retro mod look with a colored paper backdrop and playful type',
-  s:{brand:'Mademoiselle',tagline:'',issue:'',date:'OCTOBER 1967 STYLE ISSUE',price:'$0.50',url:'',subject:'a model with a bouffant and winged liner, glancing away',wardrobe:'a mod mini dress with a bold geometric print and white go-go boots',setting:'a pastel studio with a colored paper backdrop',headline:'Mod Moment',lines:['The mini that changed everything','Hair: how to build the bouffant','Boots, boots, boots'],badge:'',bshape:'none'}}),
  gala:G({n:'Red Carpet',k:'Eveningwear & gala',ph:'eveningwear and red-carpet fashion magazine',font:'didone',pos:'top',mcase:'upper',frame:'none',pal:['#1a0508','#4a0f18','#ffffff','#d4af37'],type:'person',framing:'full',pose:'shoulder',light:'strobe',lens:'50',grade:'warm',mood:['Luxurious','Epic'],place:'left',hpos:'low',ethos:'dramatic, glamorous full-length styling with gilded accents',
   s:{brand:'GALA',tagline:'THE AWARDS ISSUE',issue:'',date:'MARCH 2027',price:'$11.99',url:'',subject:'a model in a dramatic pose on a red-carpeted staircase, her train cascading behind her',wardrobe:'a crimson satin gown with a plunging back and diamond drop earrings',setting:'a grand opera house foyer',headline:'Night of Nights',lines:['The 20 gowns we cannot forget','Jewels of the evening','Inside the after-parties'],badge:'',bshape:'none'}}),
- zine:G({n:'Indie Fashion Zine',k:'Thrifted & DIY',ph:'independent fashion zine',font:'condensed',pos:'bleed',mcase:'upper',frame:'none',pal:['#f3ede0','#e8e0cf','#2540ff','#ff4f2e'],type:'group',framing:'half',pose:'laugh',light:'flash',lens:'35',grade:'pop',mood:['Playful','Rebellious'],place:'right',hpos:'low',ethos:'DIY collage energy, clashing color and oversized type',
-  s:{brand:'THRIFT',tagline:'issue zero',issue:'',date:'FALL 2027',price:'$12',url:'',subject:'three friends in clashing thrifted outfits posing on a laundromat counter',wardrobe:'vintage band tees, mismatched prints and bold costume jewelry',setting:'a fluorescent-lit laundromat',headline:'Secondhand First',lines:['The best vintage stores in 10 cities','Make it yourself: 5 easy remakes'],badge:'',bshape:'none'}}),
- custom:G({n:'Blank Canvas',k:'Start from scratch',ph:'fashion',font:'didone',pos:'top',mcase:'upper',frame:'none',pal:['#2a2a2e','#141416','#ffffff','#ff5236'],type:'person',framing:'hs',pose:'direct',light:'window',lens:'85',grade:'highkey',mood:[],place:'left',hpos:'low',ethos:'a clear hierarchy and one strong image',
-  s:{brand:'',tagline:'',issue:'',date:'',price:'',url:'',subject:'',wardrobe:'',setting:'',headline:'',lines:['',''],badge:'',bshape:'none'}})
 };
 const IDEAS={
  subject:{person:['a male model in his forties with salt-and-pepper stubble and a warm half-smile','a young model with curly hair, bold freckles and a mischievous grin','an elegant model in her sixties with silver hair swept back and striking cheekbones','a tall androgynous model with a shaved head and a calm, focused expression','a poised model with a sleek low bun and a direct, regal gaze'],
@@ -406,18 +349,23 @@ M:[
  ['Mateo','a Mediterranean man in his forties with salt-and-pepper hair, olive skin and a warm half-smile'],
  ['Callum','a ginger-haired man in his late twenties with light skin, freckles and a lean build'],
  ['Omar','a Middle Eastern man in his thirties with dark wavy hair, olive skin and a neatly groomed beard']]};
-const rosterGet=id=>{if(!id)return null;const[g,i]=id.split(':');const r=ROSTER[g]&&ROSTER[g][+i];return r?{n:r[0],a:r[1]}:null};
-function rosterSubject(){const A=rosterGet(S.mA),B=S.type==='group'?rosterGet(S.mB):null;
- if(!A&&!B)return;S.subject=A&&B?`${A.a}, standing together with ${B.a}`:(A||B).a;dirty.subject=true}
+const rosterGet=id=>{if(!id)return null;const[g,i]=id.split(':');const r=ROSTER[g]&&ROSTER[g][+i];return r?{n:r[0],g:g==='F'?'female':'male',k:g}:null};
+const OUTFITS={F:[['Blazer & trousers','a sculptural tailored blazer with wide-leg trousers'],['Evening gown','a flowing satin evening gown'],['Printed dress','a bold printed silk dress'],['Knit & leather','an oversized knit sweater with a leather skirt'],['Leather jacket','a sleek leather jacket over a slip dress'],['Shirt dress','a crisp white shirt dress with statement earrings'],['Power suit','a tailored power suit in a bold color'],['Ball gown','a ruffled couture ball gown']],
+ M:[['Navy suit','a navy double-breasted suit with an open-collar shirt'],['Tuxedo','a black tuxedo with a bow tie'],['Overcoat','an oversized wool overcoat over a turtleneck'],['Leather jacket','a vintage leather jacket over a white tee'],['Linen set','a linen shirt with relaxed tailored trousers'],['Printed shirt','a bold printed silk shirt with wide trousers'],['Techwear','a technical track set with clean sneakers'],['Cream knit','a monochrome cream knit set']]};
+function subjectOf(s){const A=rosterGet(s.mA),B=rosterGet(s.mB);if(A&&B)return`the ${A.g} model ${A.n} and the ${B.g} model ${B.n}, standing together`;if(A)return`the ${A.g} model ${A.n}`;return(s.subject||'').trim()}
+function syncType(){S.type=rosterGet(S.mB)?'group':'person'}
+function rosterSubject(){syncType()}
 /* ---------- state ---------- */
 const CONTENT=['brand','tagline','issue','date','price','url','subject','wardrobe','setting','headline','lines','badge','bshape'];
 const dirty={};
-const base=()=>({mA:'',mB:'',model:'nb3',genre:'haute',brand:'',tagline:'',issue:'',date:'',price:'',url:'',type:'person',subject:'',wardrobe:'',pose:'direct',framing:'half',setting:'',refs:[],light:'beauty',lens:'85',grade:'highkey',medium:'vec',mood:[],accent:'#b3202a',font:'didone',pos:'overlap',mcase:'upper',mcolor:'auto',tab:false,frame:'none',headline:'',hsize:'big',hpos:'low',lines:['',''],place:'both',badge:'',bshape:'none',aspect:'3:4',res:'2K',surface:'flat',detail:'standard',barcode:true,showDate:true,showPrice:true,showUrl:false,layered:false,tabId:'brief'});
+const base=()=>({mA:'F:0',mB:'',model:'nb3',genre:'haute',brand:'',tagline:'',issue:'',date:'',price:'',url:'',type:'person',subject:'',wardrobe:'',pose:'direct',framing:'half',setting:'',refs:[],light:'beauty',lens:'85',grade:'highkey',medium:'vec',mood:[],accent:'#b3202a',font:'didone',pos:'overlap',mcase:'upper',mcolor:'auto',tab:false,frame:'none',headline:'',hsize:'big',hpos:'low',lines:['',''],place:'both',badge:'',bshape:'none',aspect:'3:4',res:'2K',surface:'flat',detail:'standard',barcode:true,showDate:true,showPrice:true,showUrl:false,layered:false,tabId:'brief'});
 let S=base();
-function applyGenre(id,force){
+function applyGenre(id,force){const _t=1;
  const g=GENRES[id];S.genre=id;
  Object.assign(S,{font:g.font,pos:g.pos,mcase:g.mcase,frame:g.frame,tab:!!g.tab,type:g.type,framing:g.framing,pose:g.pose,light:g.light,lens:g.lens,grade:g.grade,medium:g.medium||'vec',mood:[...g.mood],place:g.place,hpos:g.hpos,accent:g.pal[3],mcolor:'auto'});
+ if(g.gender){const A=rosterGet(S.mA);if(!A||A.k!==g.gender)S.mA=g.gender+':0';if(!rosterGet(S.mB)||rosterGet(S.mB).k===g.gender)S.mB=''}
  CONTENT.forEach(k=>{if(force||!dirty[k]){S[k]=Array.isArray(g.s[k])?[...g.s[k]]:g.s[k];if(force)dirty[k]=false}});
+ syncType();
 }
 /* ---------- helpers ---------- */
 const hexRgb=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
@@ -467,14 +415,15 @@ function zonesOf(s){
 const pc=n=>Math.round(n);
 const rectTxt=z=>z.r.map(r=>`x ${pc(r.x)}–${pc(r.x+r.w)}, y ${pc(r.y)}–${pc(r.y+r.h)}`).join(' and ');
 function footParts(s,d){const p=[];if(s.showDate&&s.date.trim())p.push(`issue date "${s.date.trim()}"`);if(s.issue.trim())p.push(`issue number "${s.issue.trim()}"`);if(s.showPrice&&s.price.trim())p.push(`price "${s.price.trim()}"`);if(s.showUrl&&s.url.trim())p.push(`website "${s.url.trim()}"`);return p}
-function refTxt(s){const r=s.refs.filter(x=>x.d.trim());if(!r.length)return'';const R={identity:'to keep the face and likeness consistent',outfit:'for the outfit design',style:'as the style and color reference',layout:'as the layout reference for type placement',product:'for the exact product shape and materials'};
+function refTxt0(s){const r=s.refs.filter(x=>x.d.trim());if(!r.length)return'';const R={identity:'to keep the face and likeness consistent',outfit:'for the outfit design',style:'as the style and color reference',layout:'as the layout reference for type placement',product:'for the exact product shape and materials'};
  return r.map(x=>`Use the supplied photo of ${x.d.trim().replace(/[.]+$/,'')} ${R[x.r]||R.style}.`).join(' ')}
+function refTxt(s){const out=[rosterGet(s.mA),rosterGet(s.mB)].filter(Boolean).map(m=>`Use the supplied reference photo of ${m.n} to keep the face and likeness exactly the same.`);return J([...out,refTxt0(s)])}
 function scene(s,det,o={}){
  const d=derive(s),P=[],fp=FRP[s.framing][s.type==='group'?'person':s.type];
- const sub=s.subject.trim(),set=s.setting.trim(),w=s.wardrobe.trim();
+ const sub=subjectOf(s),set=s.setting.trim(),w=s.wardrobe.trim();
  const mood=d.moods.length?` The mood is ${listJoin(d.moods)}.`:'';
  const pose=d.isP&&POSE.find(p=>p.k===s.pose);
- const posetxt=pose?(s.type==='group'?pose.g:pose.p):'';
+ const posetxt=pose?((s.type==='group'&&pose.g)||pose.p):'';
  if(d.ill){
   P.push(J([sub?`The cover artwork shows ${sub}, rendered as ${get(MEDIUM,s.medium).p}.`:'',w?`Visual motifs: ${w}.`:'',`Compose it as ${fp}${set?`, set against ${set}`:''}.`,`Palette: ${colorWord(d.g.pal[0])}, ${colorWord(d.ink)} and ${colorWord(d.acc)} (${d.g.pal[0].toUpperCase()}, ${d.ink}, ${d.acc}).`,mood.trim()]));
   if(det==='rich')P.push('Crisp edges, deliberate texture and confident color blocking; leave clean areas where the type sits.');
@@ -525,7 +474,7 @@ function brief(s,det){det=det||s.detail;const d=derive(s);
  return P.filter(Boolean).join('\n\n');
 }
 function compact(s){const d=derive(s),f=d.f,P=[];
- const sub=s.subject.trim();const L=get(LIGHT,s.light);
+ const sub=subjectOf(s);const L=get(LIGHT,s.light);
  P.push(`A finished ${s.aspect} ${d.g.ph?d.g.ph.replace(/ magazine$/,'')+' ':''}magazine cover for "${d.brand}", ${get(SURF,s.surface).s}.`);
  P.push(J([sub?`${cap1(sub)}${d.isP&&s.type==='person'?`, ${POSE.find(p=>p.k===s.pose).p}`:''}.`:'',s.wardrobe.trim()?`${cap1(s.wardrobe.trim())}.`:'',s.setting.trim()?`Setting: ${s.setting.trim()}.`:'',d.ill?`${cap1(get(MEDIUM,s.medium).p)}.`:`${cap1(L.s)}, ${get(LENS,s.lens).l}, ${get(GRADE,s.grade).l.toLowerCase()}.`]));
  const fl=[`masthead "${d.brand}" in ${f.name}, ${d.mh}, ${get(MPOS,s.pos).s}`];
@@ -541,7 +490,7 @@ function director(s){const d=derive(s),f=d.f,pad=(a,b)=>(a+':').padEnd(13)+b,out
  const L=get(LIGHT,s.light);
  out.push(pad('FORMAT',`${s.aspect} · ${get(SURF,s.surface).s} · generate at ${s.res}`));
  if(d.g.ph)out.push(pad('GENRE',d.g.ph));
- out.push(pad(d.ill?'ARTWORK':'SUBJECT',s.subject.trim()||'—'));
+ out.push(pad(d.ill?'ARTWORK':'SUBJECT',subjectOf(s)||'—'));
  if(d.isP&&POSE.find(p=>p.k===s.pose))out.push(pad('POSE',s.type==='group'?POSE.find(p=>p.k===s.pose).g||POSE.find(p=>p.k===s.pose).p:POSE.find(p=>p.k===s.pose).p));
  if(s.wardrobe.trim())out.push(pad(d.isP?'STYLING':'DETAILS',s.wardrobe.trim()));
  if(s.setting.trim())out.push(pad('SETTING',s.setting.trim()));
@@ -568,7 +517,7 @@ function jsonOut(s){const d=derive(s),f=d.f,L=get(LIGHT,s.light),o={};
  const clean=x=>{Object.keys(x).forEach(k=>{if(x[k]===''||x[k]==null||(Array.isArray(x[k])&&!x[k].length))delete x[k]});return x};
  o.target_model=MODELS[s.model].n;o.deliverable=`${d.g.ph?d.g.ph.replace(/ magazine$/,'')+' ':''}magazine cover`;
  o.settings=clean({aspect_ratio:s.aspect,resolution:s.res,thinking_level:MODELS[s.model].think?'high':'',presentation:get(SURF,s.surface).p});
- const rn=[rosterGet(s.mA),s.type==='group'?rosterGet(s.mB):null].filter(Boolean).map(x=>x.n);o.scene=clean({model_roster:rn,[d.ill?'artwork':'subject']:s.subject.trim(),pose:d.isP?(POSE.find(p=>p.k===s.pose)||{}).p:'',[d.isP?'styling':'details']:s.wardrobe.trim(),setting:s.setting.trim(),framing:FRP[s.framing][s.type==='group'?'person':s.type],mood:d.moods});
+ const rn=[rosterGet(s.mA),s.type==='group'?rosterGet(s.mB):null].filter(Boolean).map(x=>x.n);o.scene=clean({model_roster:rn,[d.ill?'artwork':'subject']:subjectOf(s),pose:d.isP?(POSE.find(p=>p.k===s.pose)||{}).p:'',[d.isP?'styling':'details']:s.wardrobe.trim(),setting:s.setting.trim(),framing:FRP[s.framing][s.type==='group'?'person':s.type],mood:d.moods});
  if(d.ill)o.medium=get(MEDIUM,s.medium).p;else o.photography={lighting:!d.isP&&L.pn?L.pn:L.p,lens:get(LENS,s.lens).p,color_grade:get(GRADE,s.grade).p};
  const rf=s.refs.filter(x=>x.d.trim());if(rf.length)o.references=rf.map(x=>({shows:x.d.trim(),use_for:x.r}));
  const ty={masthead:clean({text:d.brand,font:f.name,color:d.mh,position:get(MPOS,s.pos).p,tab_color:s.tab?d.acc:''}),tagline:s.tagline.trim()||undefined,frame:s.frame!=='none'?d.fr.p:undefined};
@@ -615,12 +564,11 @@ function plate(s){const d=derive(s),Z=zonesOf(s),m=Z.find(z=>z.k==='mast').r[0],
  return[{t:'Plate prompt (no text)',x:A.join('\n\n'),n:'Paste this first. Upscale only after you approve the plate.'},{t:'Type sheet for finishing',x:T.join('\n'),n:'Hand-off specs for InDesign or Photoshop. Fonts are Google Fonts.'}];
 }
 function variantsOf(s){
- const mk=(t,o,n)=>{const v=Object.assign({},s,o);return{t,x:brief(v,s.detail==='compact'?'standard':s.detail),n}};
- const alt=['direct','away','laugh','walk'].filter(p=>p!==s.pose)[0];
- return[mk('A · Hero portrait',{framing:'closeup',lens:'85',pos:s.pos==='bleed'?'bleed':'overlap'},'Tighter crop, masthead overlap where it suits the subject.'),
-  mk('B · Environmental',{framing:'wide',light:s.light==='flash'?'window':'golden',lens:'35',pos:'top',pose:alt},'Subject smaller, more of the setting, golden light.'),
-  mk('C · Bold graphic',{framing:'hs',grade:'pop',light:'flash',pos:'bleed',lines:s.lines.slice(0,2),place:'right'},'Oversized masthead, punchy color, fewer cover lines.')];
-}
+ const A=rosterGet(s.mA),outs=OUTFITS[A?A.k:'F'],ps=['direct','away','shoulder','walk','laugh','profile','seated','hand'];
+ const pi=Math.max(0,ps.indexOf(s.pose)),oi=Math.max(0,outs.findIndex(o=>o[1]===s.wardrobe));
+ return[1,2,3].map(n=>{const pose=ps[(pi+n*2)%ps.length],o=outs[(oi+n*3)%outs.length];
+  const v=Object.assign({},s,{pose,wardrobe:o[1]});
+  return{t:`${'ABC'[n-1]} · ${get(POSE,pose).l} · ${o[0]}`,x:brief(v,'standard'),n:'Same model, cover and type. New pose and outfit.'}})}
 function refineOf(s){const d=derive(s),K='Keep the photograph, composition, lighting and layout exactly as they are. Change nothing else.',KP=K.replace('photograph','image');
  const C=[];
  const txt=[`masthead "${d.brand}"`];if(s.headline.trim())txt.push(`headline "${s.headline.trim()}"`);if(d.lines.length)txt.push(`cover lines ${d.lines.map(l=>`"${l}"`).join(', ')}`);
@@ -636,7 +584,7 @@ function refineOf(s){const d=derive(s),K='Keep the photograph, composition, ligh
 function health(s){const d=derive(s),r=[];const add=(st,t)=>r.push({st,t});
  const bn=s.brand.trim();
  add(!bn?'bad':bn.length>20?'warn':'ok',!bn?'Add a masthead name.':bn.length>20?'Long masthead: shorten it or use a condensed face.':'Masthead name length is safe.');
- add(s.subject.trim().length<10?'bad':'ok',s.subject.trim().length<10?'Describe the subject in more detail.':'Subject is described.');
+ add(subjectOf(s).length<10?'bad':'ok',subjectOf(s).length<10?'Describe the subject in more detail.':'Subject is described.');
  add(s.setting.trim()?'ok':'warn',s.setting.trim()?'Setting is defined.':'No setting: the backdrop will be left to chance.');
  const n=s.lines.map(x=>x.trim()).filter(Boolean).length;
  add(n>d.cap?'warn':'ok',n>d.cap?`${n} cover lines: ${MODELS[s.model].n} gets ${d.cap}. Extras are trimmed.`:`${n} cover line${n===1?'':'s'}: within the ${d.cap} limit.`);
@@ -657,7 +605,7 @@ const chipHTML={
  aspect:o=>{const[a,b]=o.k.split(':').map(Number),w=a>=b?18:18*a/b,h=a>=b?18*b/a:18;return`<svg viewBox="0 0 20 20"><rect class="o" x="${(20-w)/2}" y="${(20-h)/2}" width="${w}" height="${h}" rx="1"/></svg>${o.l}`},
  mcolor:o=>`<i class="dot" style="background:${o.k==='white'?'#fff':o.k==='black'?'#111':o.k==='acc'?S.accent:GENRES[S.genre].pal[2]}"></i>${o.l}`
 };
-const ROWS=[['cType','type',TYPES],['cFraming','framing',FRAMING],['cLight','light',LIGHT],['cLens','lens',LENS],['cMedium','medium',MEDIUM],['cGrade','grade',GRADE],['cMood','mood',MOODS],['cFont','font',O(FONTS)],['cPos','pos',MPOS],['cCase','mcase',CASES],['cMcol','mcolor',MCOL],['cFrame','frame',FRAMES],['cHsize','hsize',HSIZE],['cHpos','hpos',HPOS],['cPlace','place',PLACE],['cBshape','bshape',BSHAPE],['cAspect','aspect',ASPECTS],['cRes','res',RES],['cSurface','surface',SURF]];
+const ROWS=[['cShot','framing',FRAMING.filter(o=>['closeup','hs','half','full'].includes(o.k))],['cAspect','aspect',ASPECTS]];
 function buildChips(){
  ROWS.forEach(([id,key,arr])=>{const el=$('#'+id);if(!el)return;const f=chipHTML[key==='font'?'font':key==='mcolor'?'mcolor':key];
   el.innerHTML=arr.map(o=>`<button class="chip" data-v="${o.k}" aria-pressed="false">${f?f(o):o.l}</button>`).join('')});
@@ -665,14 +613,14 @@ function buildChips(){
  $('#models').innerHTML=Object.entries(MODELS).map(([k,m])=>`<button data-v="${k}" aria-pressed="false">${m.n}</button>`).join('');
  $('#rail').innerHTML=Object.entries(GENRES).map(([k,g])=>{const f=FONTS[g.font],fr=FRAMES.find(x=>x.k===g.frame);
   return`<button class="gcard" data-genre="${k}" aria-pressed="false" style="--b1:${g.pal[0]};--b2:${g.pal[1]};--ink:${g.pal[2]};--acc:${g.pal[3]};--fc:${fr.hex||'transparent'}"><div class="gmini"><i class="gm-b"></i><b class="gm-m" style="font-family:${f.fam};font-weight:${f.w}">${esc(g.s.brand||'Brand')}</b><i class="gm-f"></i></div><div class="gn">${g.n}</div><small>${g.k}</small></button>`}).join('');
- $('#togs').innerHTML=[['barcode','Barcode'],['showDate','Date'],['showPrice','Price'],['showUrl','Website'],['layered','Editable text layers']].map(([k,l])=>`<label><input type="checkbox" data-tog="${k}"> ${l}</label>`).join('');
- $('#pills').innerHTML=[0,1,2,3,4,5].map(i=>`<button data-go="${i}" aria-label="Chapter ${i+1}"></button>`).join('');
+ $('#pills').innerHTML=[0,1,2].map(i=>`<button data-go="${i}" aria-label="Chapter ${i+1}"></button>`).join('');
 }
 function rosterOpts(ph){const o=(g,l)=>`<optgroup label="${l}">${ROSTER[g].map((r,i)=>`<option value="${g}:${i}">${r[0]}</option>`).join('')}</optgroup>`;return`<option value="">${ph}</option>`+o('F','Female models')+o('M','Male models')}
-function linesUI(){const el=$('#lines');el.innerHTML=S.lines.map((l,i)=>`<div class="lineRow"><input class="in" data-line="${i}" value="${esc(l).replace(/"/g,'&quot;')}" placeholder="Cover line ${i+1}"><button data-rm="${i}" aria-label="Remove line">×</button></div>`).join('');$('#lnCount').textContent=`(${S.lines.filter(x=>x.trim()).length}/6)`}
-function refsUI(){$('#refs').innerHTML=S.refs.map((r,i)=>`<div class="refRow"><select class="in" data-rr="${i}">${[['identity','Face'],['outfit','Outfit'],['style','Style'],['layout','Layout'],['product','Accessory']].map(([k,l])=>`<option value="${k}"${r.r===k?' selected':''}>${l}</option>`).join('')}</select><input class="in" data-rd="${i}" value="${esc(r.d).replace(/"/g,'&quot;')}" placeholder="e.g. a woman in a red coat"><button data-rrm="${i}" style="border:0;background:none;color:var(--faint);font-size:16px">×</button></div>`).join('')}
+function linesUI(){const el=$('#lines');el.innerHTML=S.lines.map((l,i)=>`<div class="lineRow"><input class="in" data-line="${i}" value="${esc(l).replace(/"/g,'&quot;')}" placeholder="Cover line ${i+1}"><button data-rm="${i}" aria-label="Remove line">×</button></div>`).join('');$('#lnCount').textContent=`(${S.lines.filter(x=>x.trim()).length}/3)`}
+function refsUI(){const el=$('#refs');if(!el)return;el.innerHTML=S.refs.map((r,i)=>`<div class="refRow"><select class="in" data-rr="${i}">${[['identity','Face'],['outfit','Outfit'],['style','Style'],['layout','Layout'],['product','Accessory']].map(([k,l])=>`<option value="${k}"${r.r===k?' selected':''}>${l}</option>`).join('')}</select><input class="in" data-rd="${i}" value="${esc(r.d).replace(/"/g,'&quot;')}" placeholder="e.g. a woman in a red coat"><button data-rrm="${i}" style="border:0;background:none;color:var(--faint);font-size:16px">×</button></div>`).join('')}
 function swatches(){const g=GENRES[S.genre],c=[...new Set([g.pal[3],g.pal[2],'#E1251B','#FFCC00','#2540FF','#F4C27A','#FFFFFF'].map(x=>x.toUpperCase()))];
  $('#swatches').innerHTML=c.map(h=>`<button class="chip" data-acc="${h}" aria-pressed="${S.accent.toUpperCase()===h}" style="padding:5px 9px"><i class="dot" style="background:${h}"></i>${h}</button>`).join('')+`<label class="chip" style="cursor:pointer"><input type="color" value="${S.accent}" data-accpick style="width:16px;height:16px;border:0;padding:0;background:none">Custom</label>`;$('#accHex').textContent=S.accent.toUpperCase()}
+function renderOutfit(){const A=rosterGet(S.mA),L=OUTFITS[A?A.k:'F'];$('#cOutfit').innerHTML=L.map((o,i)=>`<button class="chip" data-outfit="${i}" aria-pressed="${S.wardrobe===o[1]}">${o[0]}</button>`).join('')}
 function syncControls(){
  ROWS.forEach(([id,key])=>{const el=$('#'+id);if(!el)return;$$('.chip',el).forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',Array.isArray(S[key])?S[key].includes(v):S[key]===v)})});
  $$('#cPose .chip').forEach(b=>b.setAttribute('aria-pressed',S.pose===b.dataset.v));
@@ -682,12 +630,7 @@ function syncControls(){
  $$('[data-tog]').forEach(i=>i.checked=i.dataset.tog==='tab'?S.tab:!!S[i.dataset.tog]);
  const ill=S.type==='illus',isP=S.type==='person'||S.type==='group';
  $$('[data-ph]').forEach(e=>e.classList.toggle('hide',ill));$$('[data-il]').forEach(e=>e.classList.toggle('hide',!ill));
- $('#poseBox').classList.toggle('hide',!isP);
- $$('#cPose .chip').forEach(b=>{const p=POSE.find(x=>x.k===b.dataset.v);b.classList.toggle('hide',S.type==='group'&&!p.g)});
- $('#lblWard').textContent=WARDLBL[S.type];$('#selA').value=S.mA||'';$('#selB').value=S.mB||'';$('#selB').classList.toggle('hide',S.type!=='group');$('#selA').setAttribute('aria-label',S.type==='group'?'Model 1':'Model');
- $$('#cMcol .chip i').forEach((e,i)=>e.style.background=['',"#fff","#111",S.accent][i]||GENRES[S.genre].pal[2]);
- $$('#cMcol .chip')[0].querySelector('i').style.background=GENRES[S.genre].pal[2];
- swatches();
+ $('#selA').value=S.mA||'';$('#selB').value=S.mB||'';renderOutfit();
 }
 /* ---------- preview ---------- */
 const SIL={
@@ -763,7 +706,7 @@ function renderOutput(){
  $('#tabs').innerHTML=TABS.map((x,i)=>`<button role="tab" data-tab="${x[0]}" aria-selected="${x[0]===t[0]}"><sup>${i+1}</sup>${x[1]}</button>`).join('');
  cur=cardsFor(t[0]);const M=MODELS[S.model];
  const multi=cur.length>1,hh=health(S);
- const showDet=['brief','plate','variants'].includes(t[0]);
+ const showDet=false;
  let h=`<div class="setrow">Set in Gemini: <b>${S.aspect}</b><b>${S.res}</b>${M.think?'<b>Thinking: High</b>':''}<b>Upscale last</b></div>`;
  h+=`<div class="why">${t[2]}</div>`;
  if(showDet)h+=`<div class="sub"><span class="lbl" style="margin:0">Detail</span><div class="chips" id="detRow">${['compact','standard','rich'].map(k=>`<button class="chip" data-det="${k}" aria-pressed="${S.detail===k}">${cap1(k)}</button>`).join('')}</div></div>`;
@@ -771,21 +714,18 @@ function renderOutput(){
  const tw=cur.reduce((a,c)=>a+words(c.x),0);
  h+=`<div class="bar"><button class="btn pri" id="bCopy">${multi?`Copy all ${cur.length}`:'Copy prompt'} <span class="kbd" style="color:#fff;border-color:rgba(255,255,255,.4)">⌘↵</span></button><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini ↗</a><button class="btn" id="bDl">Download</button></div>`;
  const C=2*Math.PI*17;
- h+=`<details class="health" open><summary><svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.5"/><circle cx="20" cy="20" r="17" fill="none" stroke="${hh.sc>=80?'#7fd48c':hh.sc>=55?'#ffcf5f':'#ff6b6b'}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C*hh.sc/100} ${C}" transform="rotate(-90 20 20)"/><text x="20" y="24" text-anchor="middle" fill="#f1ece2" font-size="11" font-family="IBM Plex Mono">${hh.sc}</text></svg><span>Prompt health<small style="display:block;font-weight:400;color:var(--faint)">${tw} words in this view</small></span></summary><div class="hl">${hh.r.map(x=>`<div class="${x.st==='ok'?'ok':x.st==='warn'?'warn':'bad'}"><i>${x.st==='ok'?'✓':x.st==='warn'?'!':'✕'}</i><span>${esc(x.t)}</span></div>`).join('')}</div></details>`;
+ h+=`<details class="health"><summary><svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.5"/><circle cx="20" cy="20" r="17" fill="none" stroke="${hh.sc>=80?'#7fd48c':hh.sc>=55?'#ffcf5f':'#ff6b6b'}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C*hh.sc/100} ${C}" transform="rotate(-90 20 20)"/><text x="20" y="24" text-anchor="middle" fill="#f1ece2" font-size="11" font-family="IBM Plex Mono">${hh.sc}</text></svg><span>Prompt health<small style="display:block;font-weight:400;color:var(--faint)">${tw} words in this view</small></span></summary><div class="hl">${hh.r.map(x=>`<div class="${x.st==='ok'?'ok':x.st==='warn'?'warn':'bad'}"><i>${x.st==='ok'?'✓':x.st==='warn'?'!':'✕'}</i><span>${esc(x.t)}</span></div>`).join('')}</div></details>`;
  const body=$('#obody'),sc=body.scrollTop;body.innerHTML=h;body.scrollTop=sc;
 }
 /* ---------- summaries / progress ---------- */
 let chapOpen=0;
-function summaries(){const g=GENRES[S.genre];
+function summaries(){const g=GENRES[S.genre],A=rosterGet(S.mA),B=rosterGet(S.mB);
  $('#sum0').textContent=`${S.brand||'No name'} · ${g.n}`;
- $('#sum1').textContent=`${get(TYPES,S.type).l} · ${get(FRAMING,S.framing).l}`;
- $('#sum2').textContent=S.type==='illus'?`${get(MEDIUM,S.medium).l} · ${S.mood.join(', ')||'no mood'}`:`${get(LIGHT,S.light).l} · ${get(LENS,S.lens).l} · ${get(GRADE,S.grade).l}`;
- $('#sum3').textContent=`${FONTS[S.font].l} · ${get(MPOS,S.pos).l}`;
- $('#sum4').textContent=S.headline||'No headline';
- $('#sum5').textContent=`${S.aspect} · ${get(SURF,S.surface).l} · ${S.res}`;
- const done=[S.brand.trim(),S.subject.trim(),true,true,S.headline.trim()||S.lines.some(x=>x.trim()),true];
+ $('#sum1').textContent=`${A?A.n:'No model'}${B?' & '+B.n:''} · ${get(POSE,S.pose).l}`;
+ $('#sum2').textContent=S.headline||'No headline';
+ const done=[S.brand.trim(),A,S.headline.trim()||S.lines.some(x=>x.trim())];
  $$('#pills button').forEach((b,i)=>{b.className=i===chapOpen?'cur':done[i]?'done':''});
- $('#progTxt').textContent=`${chapOpen+1} / 6`;
+ $('#progTxt').textContent=`${chapOpen+1} / 3`;
 }
 let raf=0;
 function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{syncControls();summaries();renderPreview();renderOutput();save()})}
@@ -811,6 +751,7 @@ document.addEventListener('click',e=>{
  if(ch&&t.dataset.v!==undefined&&ch.dataset.key){setKey(ch.dataset.key,t.dataset.v,+ch.dataset.multi||0);render();return}
  if(ch&&ch.id==='cPose'){S.pose=t.dataset.v;render();return}
  if(t.closest('#models')&&t.dataset.v){S.model=t.dataset.v;render();return}
+ if(t.dataset.outfit!==undefined){const A=rosterGet(S.mA);S.wardrobe=OUTFITS[A?A.k:'F'][+t.dataset.outfit][1];dirty.wardrobe=true;render();return}
  if(t.dataset.tab){S.tabId=t.dataset.tab;render();return}
  if(t.dataset.det){S.detail=t.dataset.det;render();return}
  if(t.dataset.copy!==undefined){copy(cur[+t.dataset.copy].x);toast('Copied');return}
@@ -822,10 +763,10 @@ document.addEventListener('click',e=>{
  if(t.dataset.next!==undefined){openChap(chapOpen+1,true);return}
  if(t.dataset.rm!==undefined){S.lines.splice(+t.dataset.rm,1);dirty.lines=true;linesUI();render();return}
  if(t.dataset.rrm!==undefined){S.refs.splice(+t.dataset.rrm,1);refsUI();render();return}
- if(t.id==='bLine'){if(S.lines.length<6){S.lines.push('');dirty.lines=true;linesUI();render()}return}
+ if(t.id==='bLine'){if(S.lines.length<3){S.lines.push('');dirty.lines=true;linesUI();render()}return}
  if(t.id==='bRef'){if(S.refs.length<3){S.refs.push({r:'identity',d:''});refsUI();render()}return}
  if(t.id==='bSample'){applyGenre(S.genre,true);linesUI();render();toast('Sample issue loaded');return}
- if(t.id==='bShuffle'){const ks=Object.keys(GENRES).filter(k=>k!=='custom');applyGenre(ks[Math.floor(Math.random()*ks.length)],true);linesUI();render();return}
+ if(t.id==='bShuffle'){const ks=Object.keys(GENRES),pick=a=>a[Math.floor(Math.random()*a.length)];applyGenre(pick(ks),true);const g=GENRES[S.genre];if(!g.gender)S.mA=pick(['F','M'])+':'+Math.floor(Math.random()*10);S.mB='';syncType();S.pose=pick(POSE).k;const A=rosterGet(S.mA);S.wardrobe=pick(OUTFITS[A.k])[1];dirty.wardrobe=true;linesUI();render();return}
  if(t.id==='bReset'){S=base();Object.keys(dirty).forEach(k=>dirty[k]=false);applyGenre('haute',true);S.refs=[];linesUI();refsUI();render();return}
  if(t.id==='bShare'){const u=location.href.split('#')[0]+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify(S))));copy(u);toast('Link to this setup copied');return}
  if(t.id==='bSave'){try{const h=JSON.parse(localStorage.getItem(HK)||'[]');h.unshift({t:Date.now(),s:S});localStorage.setItem(HK,JSON.stringify(h.slice(0,20)));toast('Snapshot saved')}catch(_){toast('Storage unavailable here')}return}
@@ -839,7 +780,7 @@ document.addEventListener('click',e=>{
 });
 function histUI(){let h=[];try{h=JSON.parse(localStorage.getItem(HK)||'[]')}catch(_){}
  $('#dBody').innerHTML=h.length?h.map((x,i)=>`<div class="hrow"><div>${esc(x.s.brand||'Untitled')}<small>${GENRES[x.s.genre]?.n||''} · ${new Date(x.t).toLocaleString()}</small></div><button class="btn" data-hl="${i}">Load</button><button class="btn" data-hd="${i}">Delete</button></div>`).join(''):'<div class="why">No snapshots yet. Press Save to keep a setup.</div>'}
-function openChap(i,scroll,toggleClose){i=Math.max(0,Math.min(5,i));const cs=$$('.chap');
+function openChap(i,scroll,toggleClose){i=Math.max(0,Math.min(2,i));const cs=$$('.chap');
  cs.forEach((c,j)=>c.classList.toggle('open',j===i&&!(toggleClose&&j===chapOpen)));chapOpen=i;summaries();
  if(scroll||true)setTimeout(()=>cs[i].scrollIntoView({block:'start',behavior:'smooth'}),60)}
 document.addEventListener('input',e=>{const t=e.target;
@@ -856,10 +797,10 @@ document.addEventListener('keydown',e=>{
  if(e.altKey&&/^[1-8]$/.test(e.key)){e.preventDefault();S.tabId=TABS[+e.key-1][0];render()}});
 (()=>{const r=$('#rail');let d=0,x=0,sl=0;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=1;x=e.clientX;sl=r.scrollLeft});window.addEventListener('pointerup',()=>d=0);r.addEventListener('pointermove',e=>{if(d&&Math.abs(e.clientX-x)>4){r.scrollLeft=sl-(e.clientX-x)}})})();
 /* ---------- init ---------- */
-buildChips();$('#selA').innerHTML=rosterOpts('Model 1: custom');$('#selB').innerHTML=rosterOpts('Model 2: none');
+buildChips();$('#selA').innerHTML=rosterOpts('Choose a model');$('#selB').innerHTML=rosterOpts('Add a second model (optional)');
 const saved=load();
-if(saved&&saved.genre){S=Object.assign(base(),saved);CONTENT.forEach(k=>dirty[k]=true)}else applyGenre('haute',true);
-if(!Array.isArray(S.lines))S.lines=['',''];if(!Array.isArray(S.refs))S.refs=[];
+if(saved&&GENRES[saved.genre]){S=Object.assign(base(),saved);CONTENT.forEach(k=>dirty[k]=true)}else applyGenre('haute',true);
+if(!S.mA)S.mA='F:0';syncType();if(!Array.isArray(S.lines))S.lines=['',''];if(!Array.isArray(S.refs))S.refs=[];
 linesUI();refsUI();render();
 setTimeout(()=>{$$('textarea[data-bind]').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})},50);
 })();
