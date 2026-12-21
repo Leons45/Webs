@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masthead — Magazine Cover Prompt Atelier for Nano Banana</title>
+<meta name="description" content="Build magazine-cover prompts for Nano Banana in eight formats: brief, director, JSON, layout-first, clean plate, compact, variants and refine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5236'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' font-family='serif' font-weight='900' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bodoni+Moda:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturCook:wght@700&family=Yellowtail&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090a;--panel:#0f0f11;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);--ink:#f1ece2;--dim:#a39d92;--faint:#6f6a62;--acc:#ff5236;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--sans:'Instrument Sans',system-ui,sans-serif;--disp:'Bodoni Moda','Didot',serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-rows:58px 1fr;height:100dvh}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);background:rgba(9,9,10,.9);backdrop-filter:blur(10px);z-index:20}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo b{font:italic 900 26px var(--disp);letter-spacing:-.02em}
+.logo span{font:500 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03)}
+.seg button{border:0;background:transparent;color:var(--dim);padding:6px 13px;border-radius:999px;font:500 12px var(--sans);transition:.2s}
+.seg button[aria-pressed=true]{background:var(--ink);color:#100a08}
+.tools{display:flex;gap:6px;align-items:center}
+.btn{border:1px solid var(--line2);background:rgba(255,255,255,.03);padding:7px 12px;border-radius:9px;font:500 12px var(--sans);color:var(--ink);transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.07)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;box-shadow:0 8px 26px -8px var(--acc)}
+.btn.pri:hover{filter:brightness(1.1)}
+/* layout */
+.main{display:grid;grid-template-columns:minmax(380px,440px) minmax(0,1fr) minmax(400px,480px);min-height:0}
+.col{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.build{border-right:1px solid var(--line);background:var(--panel)}
+.out{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+.prog{position:sticky;top:0;z-index:5;background:rgba(15,15,17,.95);backdrop-filter:blur(8px);padding:14px 20px 12px;border-bottom:1px solid var(--line)}
+.prog .pills{display:flex;gap:6px;margin-top:10px}
+.prog .pills button{flex:1;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.1);padding:0;transition:.3s}
+.prog .pills button.done{background:var(--acc)}
+.prog .pills button.cur{background:var(--ink)}
+.prog h2{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between}
+/* chapters */
+.chap{border-bottom:1px solid var(--line)}
+.chap>header{display:grid;grid-template-columns:46px 1fr 16px;align-items:center;gap:8px;padding:16px 20px;cursor:pointer;user-select:none}
+.chap .num{font:italic 700 28px var(--disp);color:var(--acc);line-height:1}
+.chap h3{font:600 14.5px var(--sans)}
+.chap .sum{font:400 12px var(--sans);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+.chap .chev{transition:transform .3s;color:var(--faint)}
+.chap.open .chev{transform:rotate(90deg)}
+.chap .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.chap.open .body{grid-template-rows:1fr}
+.chap .body>div{overflow:hidden}
+.inner{padding:2px 20px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.inner>*{min-width:0}.build{overflow-x:hidden}
+.lbl{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lbl .r{display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0}
+.in{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:10px 12px;font:400 14px var(--sans);outline:none;transition:.15s;resize:none}
+.in:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,82,54,.16)}
+.in::placeholder{color:#575249}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--dim);padding:6px 11px;border-radius:999px;font:500 12.5px var(--sans);transition:.18s;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{color:var(--ink);border-color:rgba(255,255,255,.35)}
+.chip[aria-pressed=true]{background:var(--ink);color:#100a08;border-color:var(--ink)}
+.chip svg{width:14px;height:18px;flex:none}
+.chip svg *{fill:currentColor;stroke:currentColor}
+.chip svg .o{fill:none;opacity:.5}
+.chip .dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(128,128,128,.6)}
+.chip.fnt{font-size:13px}
+.ico{border:0;background:transparent;color:var(--dim);padding:2px 6px;border-radius:6px;font:500 11px var(--mono);letter-spacing:.06em}
+.ico:hover{color:var(--acc)}
+.next{justify-self:end;border:0;background:transparent;color:var(--acc);font:600 12.5px var(--sans)}
+.hide{display:none!important}
+.tog{display:flex;gap:8px;flex-wrap:wrap}
+.tog label{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--line2);border-radius:999px;font-size:12.5px;color:var(--dim);cursor:pointer}
+.tog input{accent-color:var(--acc)}
+.tog label:has(input:checked){color:var(--ink);border-color:var(--ink)}
+.lineRow{display:grid;grid-template-columns:1fr 26px;gap:6px;margin-bottom:6px}
+.lineRow button{border:0;background:transparent;color:var(--faint);font-size:16px}
+.lineRow button:hover{color:var(--acc)}
+.refRow{display:grid;grid-template-columns:104px 1fr 26px;gap:6px;margin-bottom:6px}
+select.in{padding:9px 8px}
+/* genre rail */
+.railw{position:relative;margin:0 -20px}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 12px;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.gcard{flex:none;width:112px;border:0;background:transparent;text-align:left;scroll-snap-align:start;padding:0;transition:transform .25s}
+.gcard:hover{transform:translateY(-3px)}
+.gmini{aspect-ratio:3/4;border-radius:7px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--b1),var(--b2));box-shadow:0 10px 22px -8px #000;outline:2px solid transparent;outline-offset:3px;transition:.25s}
+.gcard[aria-pressed=true] .gmini{outline-color:var(--acc)}
+.gm-m{position:absolute;top:8%;left:0;right:0;text-align:center;font-size:13px;line-height:1;color:var(--ink);white-space:nowrap;overflow:hidden}
+.gm-f{position:absolute;bottom:0;left:24%;right:24%;height:56%;border-radius:50% 50% 0 0/38% 38% 0 0;background:linear-gradient(var(--acc),transparent);opacity:.6}
+.gm-b{position:absolute;inset:0;border:5px solid var(--fc)}
+.gn{font:600 12.5px var(--sans);margin-top:9px}
+.gcard small{font:400 11px var(--sans);color:var(--faint);display:block}
+.railbtn{position:absolute;top:50px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:rgba(9,9,10,.85);z-index:2}
+.railbtn.l{left:8px}.railbtn.r{right:8px}
+/* stage */
+.stage{position:relative;container-type:size;display:grid;place-items:center;overflow:hidden;background:radial-gradient(60% 55% at 50% 46%,color-mix(in srgb,var(--glow,#ff5236) 26%,transparent),transparent 72%),#070708;transition:background .6s}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);opacity:.7}
+.tilt{position:relative;perspective:1400px;z-index:1;margin-top:-14px}
+.crop{position:relative;padding:0;transition:transform .25s ease-out;transform-style:preserve-3d}
+.crop::before,.crop::after{content:"";position:absolute;inset:-18px;pointer-events:none;background:
+linear-gradient(#777,#777) 0 12px/10px 1px,linear-gradient(#777,#777) 12px 0/1px 10px,
+linear-gradient(#777,#777) 100% 12px/10px 1px no-repeat,linear-gradient(#777,#777) calc(100% - 12px) 0/1px 10px no-repeat,
+linear-gradient(#777,#777) 0 calc(100% - 12px)/10px 1px no-repeat,linear-gradient(#777,#777) 12px 100%/1px 10px no-repeat,
+linear-gradient(#777,#777) 100% calc(100% - 12px)/10px 1px no-repeat,linear-gradient(#777,#777) calc(100% - 12px) 100%/1px 10px no-repeat;background-repeat:no-repeat}
+.cover{position:relative;width:min(86cqw,calc(76cqh*var(--ar,.75)));aspect-ratio:var(--ar,.75);container-type:inline-size;overflow:hidden;background:linear-gradient(165deg,var(--b1),var(--b2));box-shadow:0 50px 90px -30px #000,0 0 0 1px rgba(255,255,255,.06);border-radius:2px}
+.cover.dev{animation:dev 1.1s ease-out both}
+@keyframes dev{from{filter:brightness(.2) blur(10px) saturate(0);opacity:.2}to{filter:none;opacity:1}}
+.cover>*{position:absolute}
+.c-v{inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(0,0,0,.28));z-index:3;pointer-events:none}
+.c-sub{left:0;right:0;bottom:0;height:var(--sh);z-index:2;--s1:color-mix(in srgb,var(--acc) 70%,var(--b2));--s2:color-mix(in srgb,var(--b2) 60%,#000)}
+.c-sub svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 30px rgba(0,0,0,.25))}
+.c-sub.mid{bottom:auto;top:20%}
+.c-fr{inset:0;border:var(--fw) solid var(--fc);z-index:6;pointer-events:none}
+.c-mast{display:flex;white-space:nowrap;z-index:1;font-family:var(--mf);font-weight:var(--mw);color:var(--mc);letter-spacing:var(--ml);line-height:.95;text-transform:var(--mt)}
+.c-mast.over{z-index:1}.c-mast.top{z-index:4}
+.c-mast span{display:block;text-align:inherit}
+.c-mast.blk span{background:var(--acc);color:#fff;padding:.04em .18em}
+.c-tag{z-index:4;font:600 1.5cqw var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mc);opacity:.85;text-align:center;left:0;right:0}
+.c-head{z-index:4;font-family:var(--hf);font-weight:var(--hw);font-style:var(--hi);color:var(--ic);line-height:1.02;overflow:hidden;display:flex;align-items:flex-end;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+.c-lines{z-index:4;font:600 2.7cqw/1.2 var(--sans);color:var(--ic);overflow:hidden;display:flex;gap:2.4cqw}
+.c-lines.cl{flex-direction:column}
+.c-lines.row{flex-wrap:wrap}
+.c-lines .c-ln{padding-bottom:.9cqw;margin-bottom:.9cqw;border-bottom:1px solid color-mix(in srgb,var(--ic) 30%,transparent)}
+.c-lines .c-ln:last-child{border:0}
+.c-lines.r{text-align:right}
+.c-bd{z-index:5;display:grid;place-items:center;text-align:center;background:var(--acc);color:var(--bt);font:700 1.9cqw/1.1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:1cqw}
+.c-bd.circle{border-radius:50%;aspect-ratio:1}
+.c-bd.rib{transform:rotate(-38deg);transform-origin:center}
+.c-foot{z-index:4;display:flex;align-items:flex-end;justify-content:space-between;font:500 1.5cqw var(--mono);color:var(--ic);letter-spacing:.06em}
+.c-foot svg{height:100%;background:#fff;padding:2px;border-radius:1px}
+.zones{inset:0;z-index:8;pointer-events:none}
+.zone{position:absolute;border:1px dashed #5fd1ff;background:rgba(95,209,255,.1)}
+.zone b{position:absolute;top:-1px;left:-1px;background:#5fd1ff;color:#001;font:700 10px var(--mono);padding:1px 5px}
+.safe{inset:6%;border:1px dashed #ffd35f;z-index:8;pointer-events:none}
+.glare{inset:0;z-index:9;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .3s}
+.crop:hover .glare{opacity:1}
+.stbar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;padding:5px;border:1px solid var(--line2);background:rgba(10,10,11,.8);backdrop-filter:blur(10px);border-radius:999px}
+.stbar .chip{padding:5px 11px;font-size:12px}
+.stnote{position:absolute;top:14px;left:18px;font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);z-index:2}
+.stnote2{position:absolute;top:14px;right:18px;font:500 10px var(--mono);letter-spacing:.16em;color:var(--faint);z-index:2}
+/* output */
+.tabs{display:flex;gap:2px;overflow-x:auto;padding:0 12px;border-bottom:1px solid var(--line);scrollbar-width:none;flex:none;mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+.tabs button{flex:none;border:0;background:transparent;color:var(--faint);padding:15px 11px 12px;font:600 12.5px var(--sans);border-bottom:2px solid transparent;transition:.2s}
+.tabs button sup{font:500 9px var(--mono);margin-right:4px;color:var(--faint)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.obody{flex:1;min-height:0;overflow:auto;padding:16px 18px 90px;display:grid;gap:14px;align-content:start;scrollbar-width:thin}
+.setrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 11px var(--mono);color:var(--dim)}
+.setrow b{padding:4px 8px;border:1px solid var(--line2);border-radius:6px;color:var(--ink);font-weight:500}
+.why{font-size:12.5px;color:var(--dim);line-height:1.5}
+.card{border:1px solid var(--line2);border-radius:12px;background:#0b0b0d;overflow:hidden}
+.card header{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);gap:8px}
+.card header .m{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;color:var(--faint)}
+.card pre{padding:14px;font:400 12.5px/1.75 var(--mono);white-space:pre-wrap;word-break:break-word;color:#d9d3c7;tab-size:2}
+.card .note{padding:0 14px 12px;font-size:12px;color:var(--faint)}
+.qt{color:#ffb199}.kk{color:#8fd3ff}.lb{color:var(--acc);font-weight:500}.nm{color:#c7e08a}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.bar .btn{flex:1;justify-content:center;padding:10px 12px}
+.bar .pri{flex:2;font-size:13.5px}
+.health{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.health summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font:600 13px var(--sans)}
+.health summary::-webkit-details-marker{display:none}
+.ring{width:40px;height:40px;flex:none}
+.hl{display:grid;gap:6px;font-size:12.5px;color:var(--dim)}
+.hl div{display:flex;gap:8px}
+.hl i{font-style:normal;width:14px;flex:none}
+.ok i{color:#7fd48c}.warn i{color:#ffcf5f}.bad i{color:#ff6b6b}
+.sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:#100a08;padding:10px 18px;border-radius:999px;font:600 13px var(--sans);opacity:0;transition:.3s;z-index:300;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{background:#101012;color:var(--ink);border:1px solid var(--line2);border-radius:16px;padding:0;width:min(520px,92vw);max-height:80vh}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);font:italic 700 20px var(--disp)}
+dialog .db{padding:12px 18px 18px;overflow:auto;max-height:60vh;display:grid;gap:8px}
+.hrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.hrow small{display:block;color:var(--faint)}
+.mnav{display:none}
+.kbd{font:500 10px var(--mono);color:var(--faint);padding:2px 5px;border:1px solid var(--line2);border-radius:4px}
+@media(max-width:1199px){
+ .main{grid-template-columns:minmax(0,1fr)}.stage.show{display:grid}
+ .col{display:none}.col.show{display:flex;flex-direction:column}.build.show{display:block}
+ .border-r{border:0}
+ .mnav{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(9,9,10,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .mnav button{border:0;background:transparent;color:var(--dim);padding:9px;border-radius:10px;font:600 12.5px var(--sans)}
+ .mnav button.on{background:var(--ink);color:#100a08}
+ .build,.out{padding-bottom:70px}
+ .top .seg{display:none}#bSave,#bHist,#bReset{display:none}.top{padding:0 12px}
+ .logo span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="logo"><b>Masthead</b><span>Cover Prompt Atelier</span></div>
+ <div class="seg" id="models" role="group" aria-label="Target model"></div>
+ <div class="tools">
+  <button class="btn" id="bShuffle" title="Random genre + sample issue">⟳ Shuffle</button>
+  <button class="btn" id="bSave" title="Save snapshot">Save</button>
+  <button class="btn" id="bHist">History</button>
+  <button class="btn" id="bShare">Share link</button>
+  <button class="btn" id="bReset">Reset</button>
+ </div>
+</header>
+<div class="main">
+ <aside class="col build show" id="pBuild">
+  <div class="prog"><h2><span>Build your cover</span><span id="progTxt">1 / 6</span></h2><div class="pills" id="pills"></div></div>
+
+  <section class="chap open" data-c="0"><header><span class="num">01</span><div><h3>Brand &amp; genre</h3><div class="sum" id="sum0"></div></div><span class="chev">›</span></header>
+   <div class="body"><div><div class="inner">
+    <div><div class="lbl"><span>Genre DNA</span><span class="r"><button class="ico" id="bSample">LOAD SAMPLE ISSUE</button></span></div>
+     <div class="railw"><button class="railbtn l" data-rail="-1" aria-label="Scroll left">‹</button><div class="rail" id="rail"></div><button class="railbtn r" data-rail="1" aria-label="Scroll right">›</button></div></div>
+    <div><div class="lbl"><span>Masthead name</span></div><input class="in" data-bind="brand" maxlength="30" placeholder="Your own or a fictional brand"></div>
+    <div><div class="lbl"><span>Tagline <i style="opacity:.6">optional</i></span></div><input class="in" data-bind="tagline" maxlength="44" placeholder="THE FASHION ISSUE"></div>
+    <div class="row2"><div><div class="lbl"><span>Issue date</span></div><input class="in" data-bind="date" placeholder="JANUARY 2027"></div><div><div class="lbl"><span>Issue no.</span></div><input class="in" data-bind="issue" placeholder="No. 214"></div></div>
+    <div class="row2"><div><div class="lbl"><span>Price</span></div><input class="in" data-bind="price" placeholder="$9.99"></div><div><div class="lbl"><span>Website</span></div><input class="in" data-bind="url" placeholder="brand.com"></div></div>
+    <button class="next" data-next>Cover star ›</button>
+   </div></div></div></section>
+
+  <section class="chap" data-c="1"><header><span class="num">02</span><div><h3>Cover star</h3><div class="sum" id="sum1"></div></div><span class="chev">›</span></header>
+   <div class="body"><div><div class="inner">
+    <div><div class="lbl"><span>Subject type</span></div><div class="chips" data-key="type" id="cType"></div></div>
+    <div><div class="lbl"><span>Subject</span><span class="r"><button class="ico" data-idea="subject">↻ IDEA</button></span></div><textarea class="in" rows="2" data-bind="subject" placeholder="Who or what is on the cover?"></textarea></div>
+    <div><div class="lbl"><span id="lblWard">Styling &amp; wardrobe</span><span class="r"><button class="ico" data-idea="wardrobe">↻ IDEA</button></span></div><input class="in" data-bind="wardrobe" placeholder="Outfit, materials or details"></div>
+    <div id="poseBox"><div class="lbl"><span>Pose</span></div><div class="chips" data-key="pose" id="cPose"></div></div>
+    <div><div class="lbl"><span>Framing</span></div><div class="chips" data-key="framing" id="cFraming"></div></div>
+    <div><div class="lbl"><span>Setting / backdrop</span><span class="r"><button class="ico" data-idea="setting">↻ IDEA</button></span></div><input class="in" data-bind="setting" placeholder="Where is it?"></div>
+    <div><div class="lbl"><span>Reference images</span><span class="r"><button class="ico" id="bRef">+ ADD</button></span></div><div id="refs"></div><div class="why" style="font-size:11.5px;color:var(--faint)">Describe what each reference shows. No numbering needed.</div></div>
+    <button class="next" data-next>Look ›</button>
+   </div></div></div></section>
+
+  <section class="chap" data-c="2"><header><span class="num">03</span><div><h3>Look &amp; light</h3><div class="sum" id="sum2"></div></div><span class="chev">›</span></header>
+   <div class="body"><div><div class="inner">
+    <div data-ph><div class="lbl"><span>Lighting</span></div><div class="chips" data-key="light" id="cLight"></div></div>
+    <div data-ph><div class="lbl"><span>Lens</span></div><div class="chips" data-key="lens" id="cLens"></div></div>
+    <div class="hide" data-il><div class="lbl"><span>Illustration medium</span></div><div class="chips" data-key="medium" id="cMedium"></div></div>
+    <div data-ph><div class="lbl"><span>Color grade</span></div><div class="chips" data-key="grade" id="cGrade"></div></div>
+    <div><div class="lbl"><span>Mood <i style="opacity:.6">up to 3</i></span></div><div class="chips" data-key="mood" data-multi="3" id="cMood"></div></div>
+    <div><div class="lbl"><span>Accent color</span><span class="r" id="accHex"></span></div><div class="chips" id="swatches"></div></div>
+    <button class="next" data-next>Typography ›</button>
+   </div></div></div></section>
+
+  <section class="chap" data-c="3"><header><span class="num">04</span><div><h3>Masthead &amp; type</h3><div class="sum" id="sum3"></div></div><span class="chev">›</span></header>
+   <div class="body"><div><div class="inner">
+    <div><div class="lbl"><span>Masthead typeface</span></div><div class="chips" data-key="font" id="cFont"></div></div>
+    <div><div class="lbl"><span>Masthead position</span></div><div class="chips" data-key="pos" id="cPos"></div></div>
+    <div class="row2"><div><div class="lbl"><span>Case</span></div><div class="chips" data-key="mcase" id="cCase"></div></div><div><div class="lbl"><span>Color</span></div><div class="chips" data-key="mcolor" id="cMcol"></div></div></div>
+    <div class="tog"><label><input type="checkbox" data-tog="tab"> Color tab behind masthead</label></div>
+    <div><div class="lbl"><span>Border frame</span></div><div class="chips" data-key="frame" id="cFrame"></div></div>
+    <button class="next" data-next>Cover copy ›</button>
+   </div></div></div></section>
+
+  <section class="chap" data-c="4"><header><span class="num">05</span><div><h3>Cover copy</h3><div class="sum" id="sum4"></div></div><span class="chev">›</span></header>
+   <div class="body"><div><div class="inner">
+    <div><div class="lbl"><span>Headline</span><span class="r"><button class="ico" data-idea="headline">↻ IDEA</button></span></div><input class="in" data-bind="headline" placeholder="The New Elegance"></div>
+    <div class="row2"><div><div class="lbl"><span>Size</span></div><div class="chips" data-key="hsize" id="cHsize"></div></div><div><div class="lbl"><span>Position</span></div><div class="chips" data-key="hpos" id="cHpos"></div></div></div>
+    <div><div class="lbl"><span>Cover lines <span id="lnCount"></span></span><span class="r"><button class="ico" id="bLine">+ ADD</button></span></div><div id="lines"></div></div>
+    <div><div class="lbl"><span>Cover lines placement</span></div><div class="chips" data-key="place" id="cPlace"></div></div>
+    <div class="row2"><div><div class="lbl"><span>Badge text</span></div><input class="in" data-bind="badge" placeholder="COLLECTOR'S ISSUE"></div><div><div class="lbl"><span>Badge shape</span></div><div class="chips" data-key="bshape" id="cBshape"></div></div></div>
+    <button class="next" data-next>Finish ›</button>
+   </div></div></div></section>
+
+  <section class="chap" data-c="5"><header><span class="num">06</span><div><h3>Format &amp; finish</h3><div class="sum" id="sum5"></div></div><span class="chev">›</span></header>
+   <div class="body"><div><div class="inner">
+    <div><div class="lbl"><span>Aspect ratio</span></div><div class="chips" data-key="aspect" id="cAspect"></div></div>
+    <div><div class="lbl"><span>Generate at</span></div><div class="chips" data-key="res" id="cRes"></div></div>
+    <div><div class="lbl"><span>Presentation</span></div><div class="chips" data-key="surface" id="cSurface"></div></div>
+    <div><div class="lbl"><span>Footer details</span></div><div class="tog" id="togs"></div></div>
+   </div></div></div></section>
+ </aside>
+
+ <main class="col stage" id="pStage">
+  <div class="stnote">Layout preview · not the final image</div><div class="stnote2" id="arNote"></div>
+  <div class="tilt" id="tiltBox"><div class="crop" id="crop"><div class="cover dev" id="cover"></div></div></div>
+  <div class="stbar"><button class="chip" id="tZones" aria-pressed="false">Zones</button><button class="chip" id="tSafe" aria-pressed="false">Safe margin</button></div>
+ </main>
+
+ <aside class="col out" id="pOut">
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="obody" id="obody"></div>
+ </aside>
+</div>
+</div>
+<nav class="mnav" id="mnav"><button data-p="pBuild" class="on">Build</button><button data-p="pStage">Cover</button><button data-p="pOut">Prompt</button></nav>
+<dialog id="dlg"><div class="dh"><span>Snapshots</span><button class="btn" id="dClose">Close</button></div><div class="db" id="dBody"></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* ---------- data ---------- */
+const FONTS={
+ didone:{l:'Didone',fam:"'Bodoni Moda',serif",w:900,ls:'-.02em',name:'Bodoni Moda Black',desc:'a high-contrast Didone serif with hairline strokes',hf:"'Bodoni Moda',serif",hw:500,hi:'italic',hn:'Bodoni Moda Italic'},
+ news:{l:'News serif',fam:"'Playfair Display',serif",w:900,ls:'-.01em',name:'Playfair Display Black',desc:'a heavy transitional serif',hf:"'Playfair Display',serif",hw:700,hi:'italic',hn:'Playfair Display Bold Italic'},
+ condensed:{l:'Condensed',fam:"'Anton',sans-serif",w:400,ls:'.01em',name:'Anton',desc:'a tall condensed grotesque',hf:"'Anton',sans-serif",hw:400,hi:'normal',hn:'Anton'},
+ grotesk:{l:'Heavy sans',fam:"'Archivo Black',sans-serif",w:400,ls:'-.02em',name:'Archivo Black',desc:'a heavy wide grotesque sans',hf:"'Archivo Black',sans-serif",hw:400,hi:'normal',hn:'Archivo Black'},
+ slab:{l:'Slab',fam:"'Zilla Slab',serif",w:700,ls:'.01em',name:'Zilla Slab Bold',desc:'a sturdy slab serif',hf:"'Zilla Slab',serif",hw:600,hi:'normal',hn:'Zilla Slab SemiBold'},
+ script:{l:'Script',fam:"'Yellowtail',cursive",w:400,ls:'0',name:'Yellowtail',desc:'a flowing brush script',hf:"'Cormorant Garamond',serif",hw:600,hi:'italic',hn:'Cormorant Garamond SemiBold Italic'},
+ minimal:{l:'Minimal',fam:"'Instrument Sans',sans-serif",w:500,ls:'.28em',name:'Instrument Sans Medium',desc:'a light geometric sans, widely letter-spaced',hf:"'Instrument Sans',sans-serif",hw:500,hi:'normal',hn:'Instrument Sans Medium'},
+ gothic:{l:'Blackletter',fam:"'UnifrakturCook',serif",w:700,ls:'0',name:'UnifrakturCook',desc:'a gothic blackletter',hf:"'Playfair Display',serif",hw:700,hi:'normal',hn:'Playfair Display Bold'},
+ roman:{l:'Roman caps',fam:"'Cinzel',serif",w:800,ls:'.05em',name:'Cinzel ExtraBold',desc:'classical Roman capitals',hf:"'Cinzel',serif",hw:600,hi:'normal',hn:'Cinzel SemiBold'},
+ elegant:{l:'Old-style',fam:"'Cormorant Garamond',serif",w:700,ls:'.04em',name:'Cormorant Garamond Bold',desc:'a refined old-style serif with delicate detail',hf:"'Cormorant Garamond',serif",hw:600,hi:'italic',hn:'Cormorant Garamond SemiBold Italic'}
+};
+const O=(o)=>Object.entries(o).map(([k,v])=>({k,...v}));
+const TYPES=O({person:{l:'Person'},group:{l:'Group'},object:{l:'Product'},nature:{l:'Wildlife / nature'},place:{l:'Place / interior'},illus:{l:'Illustration'}});
+const FRAMING=O({closeup:{l:'Tight close-up'},hs:{l:'Head & shoulders'},half:{l:'Half-length'},full:{l:'Full-length'},wide:{l:'Wide scene'},flat:{l:'Overhead'}});
+const FRP={closeup:{person:'a tight beauty close-up from the collarbones up',object:'a tight hero close-up with shallow depth of field',nature:'a tight telephoto frame',place:'a tight detail frame',illus:'a tight, zoomed-in composition'},
+ hs:{person:'a head-and-shoulders portrait',object:'a close hero shot from a slightly low angle',nature:'a medium telephoto frame',place:'a medium frame',illus:'a bold, centered composition'},
+ half:{person:'a half-length portrait cropped at the waist',object:'a three-quarter hero shot',nature:'a balanced mid-distance frame',place:'a balanced mid-distance frame',illus:'a balanced poster-like composition'},
+ full:{person:'a full-length shot, head to toe, with breathing room around the figure',object:'a full hero shot with space around it',nature:'a wide frame',place:'a wide frame',illus:'a full-scene composition'},
+ wide:{person:'an environmental wide shot with the subject smaller in the scene',object:'a wide scene showing the object in context',nature:'an expansive panoramic frame',place:'an expansive panoramic frame',illus:'an expansive scene'},
+ flat:{person:'a high overhead angle looking down at the subject',object:'a top-down flat lay',nature:'a drone-style overhead view',place:'a top-down overhead view',illus:'a flat, top-down composition'}};
+const POSE=O({direct:{l:'Direct gaze',p:'looking straight into the lens with a calm, confident expression',g:'looking straight into the lens together'},away:{l:'Glance away',p:'glancing away from the camera, relaxed',g:'glancing off-camera, relaxed'},laugh:{l:'Mid-laugh',p:'caught mid-laugh, genuine and unposed',g:'caught mid-laugh, genuine and unposed'},shoulder:{l:'Over shoulder',p:'looking back over one shoulder toward the camera'},profile:{l:'Profile',p:'in clean side profile'},walk:{l:'Walking',p:'walking toward the camera with an easy stride',g:'walking toward the camera in step'},seated:{l:'Seated',p:'seated and leaning slightly forward',g:'seated close together'},action:{l:'In action',p:'frozen mid-action with explosive energy',g:'frozen mid-action with explosive energy'},hand:{l:'Hand to face',p:'one hand lightly touching the jaw'}});
+const LIGHT=O({beauty:{l:'Beauty dish',p:'a single beauty-dish key light with soft fill and crisp catchlights',s:'beauty-dish key light'},window:{l:'Window light',p:'soft, diffused window light from camera left',s:'soft window light'},golden:{l:'Golden hour',p:'low golden-hour sun with a warm rim light',s:'golden-hour light'},flash:{l:'Hard flash',p:'direct on-camera flash with hard shadows and an editorial edge',s:'hard direct flash'},rem:{l:'Moody key',p:'moody Rembrandt lighting with a triangle of light on the shadow cheek',pn:'a moody directional key light with deep, sculpted shadows',s:'moody key light'},neon:{l:'Neon gel',p:'neon gel lighting in magenta and cyan with colored rim light',s:'neon gel lighting'},overcast:{l:'Overcast',p:'soft overcast daylight, even and shadowless',s:'soft overcast light'},strobe:{l:'High-key strobe',p:'clean high-key studio strobes with minimal shadow',s:'high-key strobes'}});
+const LENS=O({'85':{l:'85mm',p:'an 85mm lens at f/1.8 with shallow depth of field'},'50':{l:'50mm',p:'a 50mm lens at f/2 with natural perspective'},'35':{l:'35mm',p:'a 35mm lens at f/2.8 with documentary perspective'},'24':{l:'24mm wide',p:'a 24mm wide-angle lens with deep focus'},'100':{l:'100mm macro',p:'a 100mm macro lens with a razor-thin focus plane'},mf:{l:'Medium format',p:'a medium-format camera with an 80mm lens and rich tonal range'},tele:{l:'70–200mm',p:'a 70-200mm telephoto at f/2.8 with compressed perspective'}});
+const GRADE=O({warm:{l:'Warm film',p:'warm Portra-style film tones with fine grain'},highkey:{l:'High-key clean',p:'clean high-key color with soft contrast'},teal:{l:'Teal & orange',p:'deep teal shadows and warm orange highlights'},mono:{l:'Monochrome',p:'rich black-and-white with deep contrast'},pastel:{l:'Soft pastel',p:'a soft pastel palette with gentle contrast'},pop:{l:'Saturated pop',p:'bold saturated color with punchy contrast'},muted:{l:'Muted earth',p:'a muted, earthy palette with natural contrast'},grit:{l:'Gritty film',p:'a gritty documentary film look with heavy grain and hard contrast'}});
+const MEDIUM=O({vec:{l:'Flat vector',p:'a flat vector editorial illustration with clean shapes'},gouache:{l:'Gouache',p:'a painterly gouache illustration with visible brush texture'},collage:{l:'Collage',p:'a cut-paper collage with torn edges and halftone texture'},clay:{l:'3D clay',p:'a soft 3D clay render with gentle studio lighting'},riso:{l:'Risograph',p:'a two-colour risograph print with grain and slight misregistration'},ink:{l:'Pencil & ink',p:'a detailed pencil and ink drawing with cross-hatching'}});
+const MOODS=['Powerful','Serene','Playful','Mysterious','Intimate','Epic','Rebellious','Luxurious','Confident','Nostalgic'].map(k=>({k,l:k}));
+const MPOS=O({top:{l:'Top centered',p:'centered across the top, spanning about 85% of the cover width',s:'centered at the top'},overlap:{l:'Subject overlap',p:"centered across the top, with the subject's head overlapping the letters so the subject sits in front of the masthead",s:'at the top, overlapped by the subject'},left:{l:'Top left',p:'in the top-left corner, large and left-aligned',s:'top-left'},bleed:{l:'Oversized bleed',p:'oversized across the top, with letters cropped by the cover edges for a bold bleed',s:'oversized at the top, bleeding off the edges'},stack:{l:'Stacked',p:'stacked on two lines in the top-left corner',s:'stacked top-left'}});
+const CASES=O({upper:{l:'UPPER'},lower:{l:'lower'},title:{l:'Title'}});
+const MCOL=O({auto:{l:'Auto'},white:{l:'White'},black:{l:'Black'},acc:{l:'Accent'}});
+const FRAMES=O({none:{l:'None'},red:{l:'Red',hex:'#E1251B',p:'a thick #E1251B border frame running around the entire cover'},yellow:{l:'Yellow',hex:'#FFCC00',p:'a thick #FFCC00 border frame running around the entire cover'},white:{l:'White keyline',hex:'#FFFFFF',p:'a thin #FFFFFF keyline border inset around the cover'},black:{l:'Black keyline',hex:'#111111',p:'a thin #111111 keyline border inset around the cover'}});
+const HSIZE=O({big:{l:'Big',p:'large'},mid:{l:'Medium',p:'medium-sized'},sm:{l:'Small',p:'small'}});
+const HPOS=O({low:{l:'Lower-left',p:'in the lower left of the cover'},ctr:{l:'Bottom center',p:'centered low on the cover, above the footer'}});
+const PLACE=O({left:{l:'Left column',p:'in a left-aligned column on the left side'},right:{l:'Right column',p:'in a right-aligned column on the right side'},both:{l:'Both sides',p:'split between a left column and a right column'},bottom:{l:'Bottom band',p:'in a band across the lower part of the cover'}});
+const BSHAPE=O({none:{l:'None'},burst:{l:'Starburst',p:'a starburst sticker'},circle:{l:'Round',p:'a round sticker'},rib:{l:'Ribbon',p:'a diagonal corner ribbon'}});
+const ASPECTS=['3:4','4:5','2:3','9:16','16:9','1:1'].map(k=>({k,l:k}));
+const RES=[{k:'1K',l:'1K draft'},{k:'2K',l:'2K'}];
+const SURF=O({flat:{l:'Flat artwork',p:'a flat, straight-on, full-bleed digital cover file with no mockup and no perspective',s:'flat full-bleed artwork'},glossy:{l:'Glossy print',p:'a straight-on scan of a printed cover on glossy coated stock with a faint sheen',s:'scan of a glossy printed cover'},matte:{l:'Matte paper',p:'a straight-on scan of a cover printed on uncoated matte stock with fine paper tooth',s:'scan of a matte printed cover'},news:{l:'Newsprint',p:'a straight-on scan of a cover printed on newsprint with slightly soft ink',s:'scan of a newsprint cover'},stand:{l:'Newsstand',p:'a photograph of the printed issue on a newsstand rack, the cover fully visible and square to the camera',s:'photo of the issue on a newsstand'},hand:{l:'In hand',p:'a photograph of the printed issue held in one hand, slightly angled, cover fully legible',s:'photo of the issue held in hand'},table:{l:'Top-down table',p:'a top-down photograph of the printed issue lying on a marble table with a soft shadow',s:'top-down photo of the issue on marble'}});
+const MODELS={nb3:{n:'Nano Banana 3',cap:6,think:true,layers:true},pro:{n:'Nano Banana Pro',cap:6},nb2:{n:'Nano Banana 2',cap:4}};
+const TABS=[['brief','Brief','Narrative brief in layered order: purpose, subject, styling, setting, framing, light, camera, then each text block quoted with its role and a HEX color.'],
+ ['director','Director','Labeled sections. Easy to scan, tweak, and reuse across issues of the same title.'],
+ ['json','JSON','Structured spec. Keeps a series consistent; paste the whole block as the prompt.'],
+ ['layout','Layout-first','Every text element anchored to a zone with coordinates. Best for dense cover lines.'],
+ ['plate','Clean plate','Generate the image with no text and clear zones, then set the type yourself for perfect spelling.'],
+ ['compact','Compact','Short version for fast drafts and low thinking levels.'],
+ ['variants','Variants','Three controlled variations of the same brief: portrait, environmental, bold graphic.'],
+ ['refine','Refine','Follow-up messages with keep-clauses. One change per turn works best.']];
+/* genres: pal = [bg1,bg2,ink,accent] */
+const G=(o)=>o;
+const GENRES={
+ haute:G({n:'Haute Couture',k:'Fashion monthly',ph:'high-fashion monthly',font:'didone',pos:'overlap',mcase:'upper',frame:'none',pal:['#ece4d6','#c9bba5','#14110f','#b3202a'],type:'person',framing:'half',pose:'direct',light:'beauty',lens:'85',grade:'highkey',mood:['Powerful','Luxurious'],place:'both',hpos:'low',ethos:'one hero image, restrained cover lines and generous negative space around the masthead',
+  s:{brand:'AURELIA',tagline:'THE FASHION ISSUE',issue:'No. 214',date:'JANUARY 2027',price:'$9.99',url:'aurelia.com',subject:'a poised woman in her thirties with a sleek jaw-length bob, luminous skin and a direct gaze',wardrobe:'a sculptural ivory blazer with oversized gold earrings',setting:'a seamless warm stone-grey studio backdrop',headline:'The New Elegance',lines:['Paris, Milan, New York: the 12 looks that matter','Inside the atelier reinventing couture','Beauty: skin that glows without effort'],badge:'',bshape:'none'}}),
+ titan:G({n:'Business Titan',k:'Leadership & money',ph:'business and leadership monthly',font:'news',pos:'left',mcase:'upper',frame:'none',pal:['#0d1b2e','#1f4166','#ffffff','#e0a93b'],type:'person',framing:'half',pose:'direct',light:'rem',lens:'85',grade:'muted',mood:['Confident'],place:'left',hpos:'low',ethos:'a single authoritative portrait and a clear numbered hierarchy',
+  s:{brand:'CAPITAL ROW',tagline:'LEADERS · MONEY · IDEAS',issue:'',date:'FEBRUARY 2027',price:'$8.99',url:'',subject:'a confident founder in her forties, arms crossed, with a calm half-smile',wardrobe:'a charcoal tailored suit with a crisp white shirt',setting:'a deep navy studio backdrop with a soft gradient',headline:'The Builders',lines:['How 5 founders are rewriting retail','The $2 trillion question facing banks','Your 2027 investing playbook'],badge:'THE 50 MOST INFLUENTIAL',bshape:'circle'}}),
+ dispatch:G({n:'Newsweekly Frame',k:'News & affairs',ph:'weekly news magazine',font:'news',pos:'top',mcase:'upper',frame:'red',pal:['#d8d2c6','#8f897d','#111111','#e1251b'],type:'person',framing:'hs',pose:'direct',light:'rem',lens:'85',grade:'warm',mood:['Powerful'],place:'left',hpos:'low',ethos:'a single iconic portrait inside a bold frame with minimal copy',
+  s:{brand:'THE DISPATCH',tagline:'',issue:'',date:'MARCH 8, 2027',price:'$7.99',url:'',subject:'a weathered civil engineer in his sixties with a steady gaze and folded arms, a half-built bridge softly out of focus behind him',wardrobe:'a rolled-sleeve work shirt with a hard hat tucked under one arm',setting:'a river construction site at dawn',headline:'The Bridge Builders',lines:['Why infrastructure is back','Inside the busiest ports on earth'],badge:'',bshape:'none'}}),
+ atlas:G({n:'Wild Planet',k:'Nature & exploration',ph:'nature and exploration magazine',font:'slab',pos:'left',mcase:'upper',frame:'yellow',pal:['#2a3b24','#6b7f4a','#ffffff','#ffcc00'],type:'nature',framing:'half',pose:'direct',light:'golden',lens:'tele',grade:'muted',mood:['Epic'],place:'left',hpos:'low',ethos:'documentary-grade wildlife photography inside a bold frame',
+  s:{brand:'WILD ATLAS',tagline:'',issue:'',date:'APRIL 2027',price:'$9.99',url:'',subject:'a snow leopard mid-stride along a rocky Himalayan ridgeline, breath visible in the cold air',wardrobe:'fresh snow dusting the ridge and thin dawn mist',setting:'a vast mountain valley at sunrise',headline:'Ghosts of the High Peaks',lines:['The last great migrations','A dive into the deepest blue'],badge:'',bshape:'none'}}),
+ volt:G({n:'Tech Futurist',k:'Technology & culture',ph:'technology and culture magazine',font:'condensed',pos:'bleed',mcase:'upper',frame:'none',pal:['#d4ff3a','#b9f000','#0b0b0b','#ff2e63'],type:'object',framing:'hs',pose:'direct',light:'neon',lens:'100',grade:'pop',mood:['Epic'],place:'right',hpos:'low',ethos:'a single hero object on a flat saturated backdrop with oversized type',
+  s:{brand:'VOLTAGE',tagline:'THE FUTURE ISSUE',issue:'',date:'MAY 2027',price:'$9.99',url:'',subject:'a translucent hand-sized quantum chip floating above a matte black plinth, glowing from within',wardrobe:'glass, brushed titanium and fine circuit traces',setting:'a seamless acid-lime studio void',headline:'Beyond Silicon',lines:['AI agents are taking over your inbox','The 10 gadgets worth waiting for','Inside the lab building room-temperature batteries'],badge:'',bshape:'none'}}),
+ amp:G({n:'Rock & Culture',k:'Music & pop culture',ph:'music and pop-culture magazine',font:'gothic',pos:'top',mcase:'title',frame:'none',pal:['#190c0c','#4d1212','#ffffff','#ff3b30'],type:'group',framing:'half',pose:'laugh',light:'flash',lens:'35',grade:'grit',mood:['Rebellious'],place:'both',hpos:'low',ethos:'raw, flash-lit documentary energy and loud cover lines',
+  s:{brand:'Backline',tagline:'',issue:'',date:'JUNE 2027',price:'$7.99',url:'',subject:'a four-piece indie rock band lounging on a graffiti-covered stairwell, mid-laugh and unposed',wardrobe:'worn leather jackets, band tees and silver rings',setting:'the backstage corridor of a sold-out club',headline:'Loud Again',lines:['The 25 albums defining the year','Inside the reunion nobody saw coming','Vinyl is back, again'],badge:'',bshape:'none'}}),
+ gent:G({n:'Modern Gent',k:"Men's style",ph:"men's style magazine",font:'condensed',pos:'top',mcase:'upper',frame:'none',pal:['#e9e9e6','#bdbdb8','#0f0f0f','#c8102e'],type:'person',framing:'half',pose:'seated',light:'window',lens:'50',grade:'highkey',mood:['Confident'],place:'left',hpos:'low',ethos:'clean, confident styling with tidy numbered cover lines',
+  s:{brand:'GENTRY',tagline:'STYLE · GROOMING · LIFE',issue:'',date:'SEPTEMBER 2027',price:'$8.99',url:'',subject:'a sharp-jawed man in his thirties with short dark hair and a relaxed half-smile, seated on a leather armchair',wardrobe:'a navy double-breasted suit, open-collar white shirt and a slim watch',setting:'a minimalist penthouse study with warm wood panels',headline:'The Suit, Reimagined',lines:['The 10 best watches under $5,000','Grooming that actually works','Weekend escapes worth the flight'],badge:'',bshape:'none'}}),
+ abode:G({n:'Design & Interiors',k:'Home & architecture',ph:'architecture and interiors magazine',font:'elegant',pos:'top',mcase:'upper',frame:'none',pal:['#e8dcc9','#b9a285','#2a211a','#8a5a2b'],type:'place',framing:'half',pose:'direct',light:'window',lens:'24',grade:'warm',mood:['Serene','Luxurious'],place:'left',hpos:'low',ethos:'one beautifully composed room, quiet cover lines, natural light',
+  s:{brand:'ABODE & CO',tagline:'LIVING WELL',issue:'',date:'MAY 2027',price:'$10.99',url:'',subject:'a sunlit double-height living room with a curved bouclé sofa, a walnut sideboard and tall arched windows',wardrobe:'warm oak floors, linen drapes and sculptural ceramics',setting:'a modern coastal home in late-afternoon light',headline:'The Art of Living Slow',lines:['Inside 6 homes redefining comfort','Sofa guide: shapes, fabrics and fit','The designers to watch in 2027'],badge:'',bshape:'none'}}),
+ slow:G({n:'Slow Living',k:'Indie lifestyle',ph:'independent slow-living quarterly',font:'minimal',pos:'top',mcase:'lower',frame:'none',pal:['#efeae1','#d9d0c1','#2b2a27','#8c6f4e'],type:'group',framing:'wide',pose:'seated',light:'overcast',lens:'35',grade:'muted',mood:['Intimate','Serene'],place:'left',hpos:'low',ethos:'lots of white space, tiny type and a quiet, natural photograph',
+  s:{brand:'hearth',tagline:'a quarterly on gathering',issue:'',date:'SPRING 2027',price:'$14',url:'',subject:'two friends sharing a long lunch at a rustic table beneath an olive tree, mid-conversation',wardrobe:'oatmeal linen shirts and loose cotton trousers',setting:'a Tuscan hillside terrace in soft light',headline:'The Long Lunch',lines:['Recipes for slow afternoons','On friendship, in six essays'],badge:'',bshape:'none'}}),
+ wander:G({n:'Luxury Travel',k:'Travel & escape',ph:'luxury travel magazine',font:'roman',pos:'top',mcase:'upper',frame:'none',pal:['#0f3a52','#2d83a3','#ffffff','#f4c27a'],type:'place',framing:'wide',pose:'direct',light:'golden',lens:'24',grade:'warm',mood:['Epic','Luxurious'],place:'left',hpos:'low',ethos:'a sweeping aspirational landscape with elegant small-caps cover lines',
+  s:{brand:'ODYSSEA',tagline:'THE HOT LIST',issue:'',date:'JULY 2027',price:'$9.99',url:'',subject:'an overwater villa and infinity pool glowing at sunset above a turquoise lagoon',wardrobe:'soft linen daybeds, teak decking and warm lantern light',setting:'the Maldives at golden hour',headline:'Paradise, Refined',lines:['The 30 best new hotels on earth','A slow train through the Alps','Where to eat in Lisbon right now'],badge:'',bshape:'none'}}),
+ pulse:G({n:'Sports Action',k:'Athletics',ph:'sports and performance magazine',font:'grotesk',pos:'top',mcase:'upper',frame:'none',pal:['#0a1430','#1a3f93','#ffffff','#ff5a1f'],type:'person',framing:'half',pose:'action',light:'flash',lens:'tele',grade:'pop',mood:['Powerful','Epic'],place:'left',hpos:'low',ethos:'frozen motion, punchy color and bold stacked copy',
+  s:{brand:'PULSE',tagline:'',issue:'',date:'AUGUST 2027',price:'$8.99',url:'',subject:'a sprinter exploding out of the blocks, muscles tensed, sweat droplets frozen in the air',wardrobe:'a fitted track suit in cobalt and white',setting:'a floodlit stadium track at night',headline:'Faster',lines:['The 100m revolution',"Inside a champion's 5 a.m.",'Gear that makes the difference'],badge:'SEASON PREVIEW',bshape:'circle'}}),
+ table:G({n:'Table & Taste',k:'Food & drink',ph:'food and cooking magazine',font:'script',pos:'top',mcase:'title',frame:'none',pal:['#f6e6c8','#e3b97a','#3a1f10','#b2441a'],type:'object',framing:'flat',pose:'direct',light:'window',lens:'50',grade:'warm',mood:['Intimate'],place:'both',hpos:'low',ethos:'appetizing top-down styling with warm, hand-made charm',
+  s:{brand:'Saffron',tagline:'cook · gather · savor',issue:'',date:'SUMMER 2027',price:'$9.99',url:'',subject:'a rustic heirloom tomato tart with a golden flaky crust, fresh basil and flaky salt on a linen cloth',wardrobe:'blue-and-white ceramic plates, a wooden board and scattered basil leaves',setting:'a sunlit farmhouse table',headline:'Summer on a Plate',lines:['30 weeknight dinners in 30 minutes','The only pasta guide you need','Wines for warm evenings'],badge:'',bshape:'none'}}),
+ concept:G({n:'Editorial Illustration',k:'Ideas & opinion',ph:'weekly with a conceptual illustrated cover',font:'news',pos:'left',mcase:'upper',frame:'none',tab:true,pal:['#f4f0e6','#ebe5d6','#111111','#e3120b'],type:'illus',medium:'vec',framing:'hs',pose:'direct',light:'strobe',lens:'50',grade:'pop',mood:['Mysterious'],place:'right',hpos:'low',ethos:'one clever visual metaphor, flat color and a color-tab masthead',
+  s:{brand:'THE FORUM WEEKLY',tagline:'',issue:'',date:'OCTOBER 2027',price:'$7.99',url:'',subject:'a giant hourglass pouring gold coins into a miniature city skyline below',wardrobe:'flat color blocks, bold silhouettes and subtle paper texture',setting:'a clean off-white background',headline:'Running Out of Time',lines:["The economy's slow-motion squeeze",'Why coastal cities are sinking','Can democracy survive the feed?'],badge:'',bshape:'none'}}),
+ riso:G({n:'Risograph Zine',k:'Art & indie culture',ph:'independent art zine',font:'condensed',pos:'bleed',mcase:'upper',frame:'none',pal:['#f3ede0','#e8e0cf','#2540ff','#ff4f2e'],type:'illus',medium:'riso',framing:'closeup',pose:'direct',light:'strobe',lens:'50',grade:'pop',mood:['Playful'],place:'right',hpos:'low',ethos:'two spot colors, chunky shapes and playful oversized type',
+  s:{brand:'SPLATTER',tagline:'issue zero',issue:'',date:'FALL 2027',price:'$12',url:'',subject:'an oversized hand holding a cluster of bold abstract flowers made of chunky shapes',wardrobe:'blue and orange spot colors with grainy overprint',setting:'a warm off-white paper background',headline:'Make Noise',lines:['Artists printing on their own terms','The new wave of tiny presses'],badge:'',bshape:'none'}}),
+ custom:G({n:'Blank Canvas',k:'Start from scratch',ph:'',font:'didone',pos:'top',mcase:'upper',frame:'none',pal:['#2a2a2e','#141416','#ffffff','#ff5236'],type:'person',framing:'hs',pose:'direct',light:'window',lens:'85',grade:'highkey',mood:[],place:'left',hpos:'low',ethos:'a clear hierarchy and one strong image',
+  s:{brand:'',tagline:'',issue:'',date:'',price:'',url:'',subject:'',wardrobe:'',setting:'',headline:'',lines:['',''],badge:'',bshape:'none'}})
+};
+const IDEAS={
+ subject:{person:['a charismatic man in his forties with salt-and-pepper stubble and a warm half-smile','a young creator with curly hair and bold freckles, laughing','an elegant woman in her sixties with silver hair swept back and striking cheekbones','a tall athlete with a shaved head and a calm, focused expression'],
+  group:['three friends laughing together on a rooftop at dusk','a creative team of five leaning on a long studio table','a family of four walking along a beach'],
+  object:['a sculptural armchair in cognac leather on a plinth','a gleaming limited-edition wristwatch floating above water','a perfume bottle with liquid light refracting through it'],
+  nature:['a red fox leaping through fresh snow','a humpback whale breaching at sunrise','a lone elephant crossing a golden savanna'],
+  place:['a minimalist concrete villa cantilevered over a cliff','a sunlit reading nook beneath a spiral staircase','a candle-lit Mediterranean courtyard with a long table'],
+  illus:['a paper boat sailing across a sea of printed headlines','a tiny figure climbing a giant smartphone mountain','a heart made of tangled wires and flowers']},
+ wardrobe:{person:['a sculptural ivory blazer with oversized gold earrings','a deep green velvet suit with a silk shirt','an oversized cream knit and tailored trousers','a vintage leather jacket over a white tee'],
+  group:['coordinated earth tones in linen and denim','bold mismatched streetwear in primary colors'],object:['brushed brass, glass and soft leather','matte ceramic with a glossy glaze'],nature:['fresh snow and thin morning mist','golden dust hanging in warm backlight'],place:['warm oak, linen drapes and sculptural ceramics','polished plaster, travertine and brass details'],illus:['flat color blocks and subtle paper texture','bold outlines and halftone shading']},
+ setting:{person:['a seamless warm stone-grey studio backdrop','a sunlit loft with tall industrial windows','a deep burgundy studio backdrop with a soft gradient','a quiet city street at blue hour'],group:['a graffiti-covered stairwell','a sun-drenched terrace'],object:['a seamless studio void with a soft shadow','a marble surface with a window-light gradient'],nature:['a vast mountain valley at sunrise','a misty pine forest at dawn'],place:['a modern coastal home in late-afternoon light','a sunlit townhouse in golden hour'],illus:['a clean off-white background','a warm cream paper background']},
+ headline:['The New Elegance','Beyond Limits','Made to Last','The Quiet Revolution','Golden Hour','Unfiltered','Stay Wild','The Reinvention Issue'],
+ lines:['The 10 trends shaping 2027','Inside the studio behind the buzz','How to build a calmer home','The new rules of style','Meet the makers redefining craft','The big interview']
+};
+const WARDLBL={person:'Styling & wardrobe',group:'Styling & wardrobe',object:'Materials & finish',nature:'Season & weather',place:'Materials & details',illus:'Visual motifs'};
+/* ---------- state ---------- */
+const CONTENT=['brand','tagline','issue','date','price','url','subject','wardrobe','setting','headline','lines','badge','bshape'];
+const dirty={};
+const base=()=>({model:'nb3',genre:'haute',brand:'',tagline:'',issue:'',date:'',price:'',url:'',type:'person',subject:'',wardrobe:'',pose:'direct',framing:'half',setting:'',refs:[],light:'beauty',lens:'85',grade:'highkey',medium:'vec',mood:[],accent:'#b3202a',font:'didone',pos:'overlap',mcase:'upper',mcolor:'auto',tab:false,frame:'none',headline:'',hsize:'big',hpos:'low',lines:['',''],place:'both',badge:'',bshape:'none',aspect:'3:4',res:'2K',surface:'flat',detail:'standard',barcode:true,showDate:true,showPrice:true,showUrl:false,layered:false,tabId:'brief'});
+let S=base();
+function applyGenre(id,force){
+ const g=GENRES[id];S.genre=id;
+ Object.assign(S,{font:g.font,pos:g.pos,mcase:g.mcase,frame:g.frame,tab:!!g.tab,type:g.type,framing:g.framing,pose:g.pose,light:g.light,lens:g.lens,grade:g.grade,medium:g.medium||'vec',mood:[...g.mood],place:g.place,hpos:g.hpos,accent:g.pal[3],mcolor:'auto'});
+ CONTENT.forEach(k=>{if(force||!dirty[k]){S[k]=Array.isArray(g.s[k])?[...g.s[k]]:g.s[k];if(force)dirty[k]=false}});
+}
+/* ---------- helpers ---------- */
+const hexRgb=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+const lum=h=>{const[r,g,b]=hexRgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function colorWord(h){const[r,g,b]=hexRgb(h).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(l>.93)return'white';if(l<.12)return'black';if(d<.1)return l>.6?'light grey':l>.3?'grey':'charcoal';let hh;if(mx===r)hh=((g-b)/d+6)%6;else if(mx===g)hh=(b-r)/d+2;else hh=(r-g)/d+4;hh*=60;const n=hh<15||hh>=345?'red':hh<40?'orange':hh<65?'yellow':hh<95?'lime':hh<165?'green':hh<200?'teal':hh<255?'blue':hh<290?'violet':'magenta';return(l>.7?'light ':l<.3?'dark ':'')+n}
+const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+const get=(arr,k)=>arr.find(x=>x.k===k)||arr[0];
+const J=a=>a.filter(Boolean).join(' ');
+const listJoin=a=>a.length<2?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
+function derive(s){
+ const g=GENRES[s.genre]||GENRES.custom,f=FONTS[s.font],isP=s.type==='person'||s.type==='group',ill=s.type==='illus';
+ const tx=s.mcase==='upper'?t=>t.toUpperCase():s.mcase==='lower'?t=>t.toLowerCase():t=>t.replace(/\w\S*/g,w=>cap1(w));
+ const brand=s.brand.trim()?tx(s.brand.trim()):'[BRAND NAME]';
+ const mh=s.mcolor==='white'?'#FFFFFF':s.mcolor==='black'?'#111111':s.mcolor==='acc'?s.accent.toUpperCase():g.pal[2].toUpperCase();
+ const cap=MODELS[s.model].cap;
+ const lines=s.lines.map(x=>x.trim()).filter(Boolean).slice(0,cap);
+ const fr=FRAMES[0]&&get(FRAMES,s.frame);
+ return{g,f,isP,ill,brand,mh,ink:g.pal[2].toUpperCase(),acc:s.accent.toUpperCase(),lines,fr,cap,aspect:s.aspect,
+  moods:s.mood.map(m=>m.toLowerCase())};
+}
+/* zones: percent of cover. keys mast,lines,head,badge,foot */
+function zonesOf(s){
+ const d=derive(s),n=d.lines.length,fr=s.frame!=='none';
+ const T=r=>fr?{x:4+r.x*.92,y:4+r.y*.92,w:r.w*.92,h:r.h*.92}:r;
+ const M={top:{x:6,y:3,w:88,h:12,al:'center'},overlap:{x:6,y:3,w:88,h:15,al:'center'},left:{x:6,y:3,w:68,h:11,al:'left'},bleed:{x:-2,y:0,w:104,h:19,al:'center'},stack:{x:6,y:3,w:56,h:20,al:'left'}}[s.pos];
+ const Z=[{k:'mast',id:'',name:'Masthead',r:[T(M)],al:M.al}];
+ const tagY=M.y+M.h;
+ if(s.tagline.trim())Z.push({k:'tag',id:'',name:'Tagline',r:[T({x:6,y:tagY,w:88,h:3})],al:'center',hidden:true});
+ const top=Math.max(M.y+M.h+(s.tagline.trim()?5:3),19);
+ const hr=s.place==='right'||s.place==='both';
+ if(n){let r;
+  if(s.place==='left')r=[{x:6,y:top,w:30,h:Math.min(38,7.2*n+3)}];
+  else if(s.place==='right')r=[{x:64,y:top,w:30,h:Math.min(38,7.2*n+3)}];
+  else if(s.place==='both'){const a=Math.ceil(n/2),b=n-a;r=[{x:6,y:top,w:28,h:7.2*a+3}];if(b)r.push({x:66,y:top,w:28,h:7.2*b+3})}
+  else r=[{x:6,y:80,w:88,h:10}];
+  Z.push({k:'lines',id:'',name:'Cover lines',r:r.map(T),side:s.place})}
+ if(s.headline.trim()){const H=s.place==='bottom'?{x:6,y:54,w:66,h:20}:s.hpos==='ctr'?{x:6,y:70,w:88,h:16}:{x:6,y:62,w:hr?60:68,h:20};
+  Z.push({k:'head',id:'',name:'Headline',r:[T(H)],al:s.hpos==='ctr'?'center':'left'})}
+ if(s.badge.trim()&&s.bshape!=='none'){const B=s.bshape==='rib'?{x:0,y:0,w:30,h:14}:hr?{x:70,y:66,w:24,h:14}:{x:72,y:19,w:22,h:14};Z.push({k:'badge',id:'',name:'Badge',r:[B.x?T(B):B]})}
+ const ft=[s.barcode,s.showDate&&s.date.trim(),s.showPrice&&s.price.trim(),s.showUrl&&s.url.trim(),s.issue.trim()].some(Boolean);
+ if(ft)Z.push({k:'foot',id:'',name:'Footer strip',r:[T({x:6,y:92.5,w:88,h:5})]});
+ let i=0;Z.forEach(z=>{if(!z.hidden)z.id='ABCDEFGH'[i++]});
+ return Z;
+}
+const pc=n=>Math.round(n);
+const rectTxt=z=>z.r.map(r=>`x ${pc(r.x)}–${pc(r.x+r.w)}, y ${pc(r.y)}–${pc(r.y+r.h)}`).join(' and ');
+function footParts(s,d){const p=[];if(s.showDate&&s.date.trim())p.push(`issue date "${s.date.trim()}"`);if(s.issue.trim())p.push(`issue number "${s.issue.trim()}"`);if(s.showPrice&&s.price.trim())p.push(`price "${s.price.trim()}"`);if(s.showUrl&&s.url.trim())p.push(`website "${s.url.trim()}"`);return p}
+function refTxt(s){const r=s.refs.filter(x=>x.d.trim());if(!r.length)return'';const R={identity:'to keep the face and likeness consistent',outfit:'for the outfit design',style:'as the style and color reference',layout:'as the layout reference for type placement',product:'for the exact product shape and materials'};
+ return r.map(x=>`Use the supplied photo of ${x.d.trim().replace(/[.]+$/,'')} ${R[x.r]||R.style}.`).join(' ')}
+function scene(s,det,o={}){
+ const d=derive(s),P=[],fp=FRP[s.framing][s.type==='group'?'person':s.type];
+ const sub=s.subject.trim(),set=s.setting.trim(),w=s.wardrobe.trim();
+ const mood=d.moods.length?` The mood is ${listJoin(d.moods)}.`:'';
+ const pose=d.isP&&POSE.find(p=>p.k===s.pose);
+ const posetxt=pose?(s.type==='group'?pose.g:pose.p):'';
+ if(d.ill){
+  P.push(J([sub?`The cover artwork shows ${sub}, rendered as ${get(MEDIUM,s.medium).p}.`:'',w?`Visual motifs: ${w}.`:'',`Compose it as ${fp}${set?`, set against ${set}`:''}.`,`Palette: ${colorWord(d.g.pal[0])}, ${colorWord(d.ink)} and ${colorWord(d.acc)} (${d.g.pal[0].toUpperCase()}, ${d.ink}, ${d.acc}).`,mood.trim()]));
+  if(det==='rich')P.push('Crisp edges, deliberate texture and confident color blocking; leave clean areas where the type sits.');
+ }else{
+  const L=get(LIGHT,s.light),lt=!d.isP&&L.pn?L.pn:L.p,ln=get(LENS,s.lens).p,gr=get(GRADE,s.grade).p;
+  const lead=d.isP?'The cover star is':s.type==='object'?'The cover hero is':'The cover image shows';
+  P.push(J([sub?`${lead} ${sub}${posetxt?`, ${posetxt}`:''}.`:'',w?`${d.isP?'Styling':s.type==='object'?'Materials':'Details'}: ${w}.`:'',`Frame it as ${fp}${set?`, set against ${set}`:''}.`]));
+  P.push(J([`Lit with ${lt}.`,`Shot on ${ln}, with ${gr}.`,mood.trim()]));
+  if(det==='rich')P.push(d.isP?'Natural skin texture with visible pores, believable hair and fabric detail, subtle film grain and gentle lens falloff; nothing airbrushed or plastic.':'Real material textures, accurate shadows and reflections, subtle film grain and natural depth of field.');
+ }
+ const rt=refTxt(s);if(rt)P.push(rt);
+ return P;
+}
+function purpose(s,d,short){
+ const iss=s.date.trim()?`, ${s.date.trim()} issue`:'';
+ const ph=d.g.ph?d.g.ph+' ':'';
+ return `A finished ${s.aspect} ${ph}magazine cover for "${d.brand}"${iss}: ${short?get(SURF,s.surface).s:get(SURF,s.surface).p}.`;
+}
+function typeParts(s,d,det,mode){
+ const P=[],f=d.f,mp=get(MPOS,s.pos);
+ const col=`${colorWord(d.mh)} (${d.mh})`;
+ P.push(`Masthead: "${d.brand}" in ${f.name} (${f.desc}), ${col}, ${mp.p}${s.tab?`, on a solid ${d.acc} rectangular tab`:''}.${s.tagline.trim()?` Beneath it, a small tracked line reading "${s.tagline.trim()}".`:''}`);
+ if(s.frame!=='none')P.push(`Add ${d.fr.p}.`);
+ if(s.headline.trim())P.push(`Headline, ${get(HSIZE,s.hsize).p}, ${s.place==='bottom'?'in the middle-lower area of the cover':get(HPOS,s.hpos).p}: "${s.headline.trim()}" in ${f.hn}, ${colorWord(d.ink)} (${d.ink}).`);
+ const n=d.lines.length;
+ if(n){
+  if(det==='rich')P.push(`Exactly ${n} supporting cover line${n>1?'s':''} ${get(PLACE,s.place).p}, each in Instrument Sans Medium with a bold lead-in, ${colorWord(d.ink)} (${d.ink}), small and evenly spaced: ${d.lines.map((l,i)=>`line ${i+1} "${l}"`).join('; ')}.`);
+  else P.push(`Exactly ${n} cover line${n>1?'s':''}, ${get(PLACE,s.place).p}, in small Instrument Sans Medium: ${d.lines.map(l=>`"${l}"`).join('; ')}.`);
+ }
+ if(s.badge.trim()&&s.bshape!=='none')P.push(`${cap1(get(BSHAPE,s.bshape).p)} in ${d.acc} reading "${s.badge.trim()}", ${s.bshape==='rib'?'across the top-left corner':'near the upper right edge of the hero image'}.`);
+ const fp=footParts(s,d);
+ if(fp.length||s.barcode)P.push(`Tiny footer type along the bottom edge: ${listJoin(fp.concat(s.barcode?['a clean black-on-white barcode in the lower-right corner']:[]))}.`);
+ if(s.layered&&MODELS[s.model].layers)P.push('Keep all text as separate, editable text layers.');
+ return P;
+}
+function rules(s,d,det){
+ const av=d.ill?'garbled or invented text, duplicate mastheads, cluttered layout':d.isP?'airbrushed plastic skin, warped hands, garbled or invented text, duplicate mastheads':'garbled or invented text, duplicate mastheads, cluttered layout, phantom light sources';
+ return `Spell every quoted string exactly as written, in the stated fonts and colors, and add no other text, logos or watermarks. Reading order: masthead, headline, cover lines, footer.${det==='compact'?'':` Avoid: ${av}.`}${det==='rich'?` Respect a 6% safe margin and keep a consistent baseline grid; layout approach: ${d.g.ethos}.`:''}`;
+}
+function overlapNote(s){return s.pos==='overlap'&&(s.type==='person'||s.type==='group'||s.type==='nature')}
+/* ---------- formats ---------- */
+function brief(s,det){det=det||s.detail;const d=derive(s);
+ if(det==='compact')return compact(s);
+ const P=[purpose(s,d)];
+ P.push(...scene(s,det));
+ P.push(...typeParts(s,d,det));
+ P.push(rules(s,d,det));
+ return P.filter(Boolean).join('\n\n');
+}
+function compact(s){const d=derive(s),f=d.f,P=[];
+ const sub=s.subject.trim();const L=get(LIGHT,s.light);
+ P.push(`A finished ${s.aspect} ${d.g.ph?d.g.ph+' ':''}magazine cover for "${d.brand}", ${get(SURF,s.surface).s}.`);
+ P.push(J([sub?`${cap1(sub)}${d.isP&&s.type==='person'?`, ${POSE.find(p=>p.k===s.pose).p}`:''}.`:'',s.wardrobe.trim()?`${cap1(s.wardrobe.trim())}.`:'',s.setting.trim()?`Setting: ${s.setting.trim()}.`:'',d.ill?`${cap1(get(MEDIUM,s.medium).p)}.`:`${cap1(L.s)}, ${get(LENS,s.lens).l}, ${get(GRADE,s.grade).l.toLowerCase()}.`]));
+ const fl=[`masthead "${d.brand}" in ${f.name}, ${d.mh}, ${get(MPOS,s.pos).s}`];
+ if(s.headline.trim())fl.push(`headline "${s.headline.trim()}"`);
+ if(d.lines.length)fl.push(`exactly ${d.lines.length} cover line${d.lines.length>1?'s':''}: ${d.lines.map(l=>`"${l}"`).join(', ')}`);
+ if(s.badge.trim()&&s.bshape!=='none')fl.push(`${s.bshape==='rib'?'ribbon':'sticker'} "${s.badge.trim()}"`);
+ const fp=footParts(s,d);if(fp.length||s.barcode)fl.push(`footer: ${fp.concat(s.barcode?['barcode']:[]).join(', ')}`);
+ P.push(`Type: ${fl.join('; ')}.`);
+ P.push('Spell all quoted text exactly; no other text, logos or watermarks.');
+ return P.join(' ');
+}
+function director(s){const d=derive(s),f=d.f,pad=(a,b)=>(a+':').padEnd(13)+b,out=[`COVER BRIEF — ${d.brand}`,''];
+ const L=get(LIGHT,s.light);
+ out.push(pad('FORMAT',`${s.aspect} · ${get(SURF,s.surface).s} · generate at ${s.res}`));
+ if(d.g.ph)out.push(pad('GENRE',d.g.ph));
+ out.push(pad(d.ill?'ARTWORK':'SUBJECT',s.subject.trim()||'—'));
+ if(d.isP&&POSE.find(p=>p.k===s.pose))out.push(pad('POSE',s.type==='group'?POSE.find(p=>p.k===s.pose).g||POSE.find(p=>p.k===s.pose).p:POSE.find(p=>p.k===s.pose).p));
+ if(s.wardrobe.trim())out.push(pad(d.isP?'STYLING':'DETAILS',s.wardrobe.trim()));
+ if(s.setting.trim())out.push(pad('SETTING',s.setting.trim()));
+ out.push(pad('FRAMING',FRP[s.framing][s.type==='group'?'person':s.type]));
+ if(d.ill)out.push(pad('MEDIUM',get(MEDIUM,s.medium).p));
+ else{out.push(pad('LIGHT',!d.isP&&L.pn?L.pn:L.p));out.push(pad('CAMERA',get(LENS,s.lens).p));out.push(pad('COLOR',get(GRADE,s.grade).p))}
+ if(d.moods.length)out.push(pad('MOOD',d.moods.join(', ')));
+ const rt=refTxt(s);if(rt)out.push(pad('REFERENCES',rt));
+ out.push('');
+ out.push(pad('MASTHEAD',`"${d.brand}" · ${f.name} · ${d.mh} · ${get(MPOS,s.pos).p}${s.tab?` · on a ${d.acc} tab`:''}`));
+ if(s.tagline.trim())out.push(pad('TAGLINE',`"${s.tagline.trim()}" · small, tracked`));
+ if(s.frame!=='none')out.push(pad('FRAME',d.fr.p));
+ if(s.headline.trim())out.push(pad('HEADLINE',`"${s.headline.trim()}" · ${f.hn} · ${get(HSIZE,s.hsize).p} · ${d.ink}`));
+ if(d.lines.length){out.push(pad('COVER LINES',`exactly ${d.lines.length}, ${get(PLACE,s.place).p}, Instrument Sans Medium, ${d.ink}`));d.lines.forEach((l,i)=>out.push(`   ${i+1}. "${l}"`))}
+ if(s.badge.trim()&&s.bshape!=='none')out.push(pad('BADGE',`${get(BSHAPE,s.bshape).p} · ${d.acc} · "${s.badge.trim()}"`));
+ const fp=footParts(s,d);if(fp.length||s.barcode)out.push(pad('FOOTER',fp.concat(s.barcode?['barcode, lower right']:[]).join(' · ')));
+ if(s.layered&&MODELS[s.model].layers)out.push(pad('TEXT',"separate, editable text layers"));
+ out.push('');
+ out.push(pad('RULES','spell quoted strings exactly; no other text, logos or watermarks; reading order masthead > headline > cover lines > footer'));
+ out.push(pad('AVOID',d.ill?'garbled or invented text, duplicate mastheads, cluttered layout':'airbrushed skin, warped hands, garbled or invented text, duplicate mastheads'));
+ return out.join('\n');
+}
+function jsonOut(s){const d=derive(s),f=d.f,L=get(LIGHT,s.light),o={};
+ const clean=x=>{Object.keys(x).forEach(k=>{if(x[k]===''||x[k]==null||(Array.isArray(x[k])&&!x[k].length))delete x[k]});return x};
+ o.target_model=MODELS[s.model].n;o.deliverable=`${d.g.ph?d.g.ph+' ':''}magazine cover`;
+ o.settings=clean({aspect_ratio:s.aspect,resolution:s.res,thinking_level:MODELS[s.model].think?'high':'',presentation:get(SURF,s.surface).p});
+ o.scene=clean({[d.ill?'artwork':'subject']:s.subject.trim(),pose:d.isP?(POSE.find(p=>p.k===s.pose)||{}).p:'',[d.isP?'styling':'details']:s.wardrobe.trim(),setting:s.setting.trim(),framing:FRP[s.framing][s.type==='group'?'person':s.type],mood:d.moods});
+ if(d.ill)o.medium=get(MEDIUM,s.medium).p;else o.photography={lighting:!d.isP&&L.pn?L.pn:L.p,lens:get(LENS,s.lens).p,color_grade:get(GRADE,s.grade).p};
+ const rf=s.refs.filter(x=>x.d.trim());if(rf.length)o.references=rf.map(x=>({shows:x.d.trim(),use_for:x.r}));
+ const ty={masthead:clean({text:d.brand,font:f.name,color:d.mh,position:get(MPOS,s.pos).p,tab_color:s.tab?d.acc:''}),tagline:s.tagline.trim()||undefined,frame:s.frame!=='none'?d.fr.p:undefined};
+ if(s.headline.trim())ty.headline={text:s.headline.trim(),font:f.hn,size:get(HSIZE,s.hsize).p,color:d.ink,position:get(HPOS,s.hpos).p};
+ if(d.lines.length)ty.cover_lines={count:d.lines.length,placement:get(PLACE,s.place).p,font:'Instrument Sans Medium',color:d.ink,items:d.lines};
+ if(s.badge.trim()&&s.bshape!=='none')ty.badge={text:s.badge.trim(),shape:get(BSHAPE,s.bshape).p,color:d.acc};
+ const fp=footParts(s,d);if(fp.length||s.barcode)ty.footer=clean({items:fp,barcode:s.barcode?'clean black-on-white, lower right':''});
+ if(s.layered&&MODELS[s.model].layers)ty.text_layers='separate and editable';
+ o.typography=clean(ty);
+ o.rules=['Spell every quoted string exactly as written','Add no other text, logos or watermarks','Reading order: masthead, headline, cover lines, footer'];
+ o.avoid=d.ill?['garbled or invented text','duplicate mastheads','cluttered layout']:['airbrushed plastic skin','warped hands','garbled or invented text','duplicate mastheads'];
+ return JSON.stringify(o,null,2);
+}
+function layout(s){const d=derive(s),Z=zonesOf(s),f=d.f,O=[];
+ O.push(`CANVAS: ${s.aspect} magazine cover, ${get(SURF,s.surface).s}. A full-bleed hero image sits behind all type. Positions are % of cover width (x) and height (y).`);
+ Z.filter(z=>!z.hidden).forEach(z=>{let t='';
+  if(z.k==='mast')t=`"${d.brand}" in ${f.name}, ${colorWord(d.mh)} (${d.mh}), ${z.al==='center'?'centered':'left-aligned'}, filling the zone width${s.pos==='overlap'?"; the subject's head overlaps the letters":''}${s.pos==='bleed'?'; letters crop at the cover edges':''}${s.tab?`, on a ${d.acc} tab`:''}${s.tagline.trim()?`; small tagline "${s.tagline.trim()}" beneath`:''}`;
+  if(z.k==='lines')t=`exactly ${d.lines.length} line${d.lines.length>1?'s':''}, Instrument Sans Medium, small, ${d.ink}${z.side==='right'?', right-aligned':', left-aligned'}: ${d.lines.map(l=>`"${l}"`).join(' / ')}`;
+  if(z.k==='head')t=`"${s.headline.trim()}" in ${f.hn}, ${get(HSIZE,s.hsize).p}, ${d.ink}, ${z.al}-aligned`;
+  if(z.k==='badge')t=`${get(BSHAPE,s.bshape).p} in ${d.acc} reading "${s.badge.trim()}"`;
+  if(z.k==='foot')t=`tiny type: ${footParts(s,d).join(', ')}${s.barcode?`${footParts(s,d).length?'; ':''}barcode at the far right`:''}`;
+  O.push(`ZONE ${z.id} · ${z.name.toUpperCase()} — ${rectTxt(z)}: ${t}`)});
+ O.push('');O.push('HERO IMAGE — full bleed: '+scene(s,'standard').join(' '));
+ if(s.frame!=='none')O.push(`FRAME — ${d.fr.p}.`);
+ if(s.layered&&MODELS[s.model].layers)O.push('TEXT — separate, editable text layers.');
+ O.push('');O.push('RULES — '+rules(s,d,'standard'));
+ return O.join('\n');
+}
+function plate(s){const d=derive(s),Z=zonesOf(s),m=Z.find(z=>z.k==='mast').r[0],set=s.setting.trim()||'the backdrop';
+ const clear=[`the top ${pc(m.y+m.h+2)}% of the frame empty for the masthead, where ${set} continues as calm, evenly lit negative space${overlapNote(s)?" (the subject's head may overlap this band slightly)":''}`];
+ const lz=Z.find(z=>z.k==='lines');if(lz)clear.push(`the ${lz.side==='bottom'?'lower band':lz.side==='both'?'left and right edges':lz.side+' side'} calm and low in detail for cover lines`);
+ clear.push('the bottom 8% quiet for the footer');
+ const A=[`A magazine cover photograph with no text of any kind, made to have type added later. ${get(SURF,s.surface).s==='flat full-bleed artwork'?'It is flat, straight-on, full-bleed artwork.':''} Output size ${s.aspect}.`.replace(/\s+/g,' '),...scene(s,s.detail==='rich'?'rich':'standard'),`Composition: keep ${listJoin(clear)}. No words, letters, logos, watermarks or barcodes anywhere in the image.`];
+ const f=d.f,T=[`TYPE SHEET — ${d.brand} (${s.aspect})`,'Set these in InDesign or Photoshop over the clean plate.',''];
+ Z.filter(z=>!z.hidden).forEach(z=>{let t='';
+  if(z.k==='mast')t=`"${d.brand}" · ${f.name} · ${d.mh} · ${get(MPOS,s.pos).s} · cap height about ${pc(z.r[0].h*.7)}% of cover height`;
+  if(z.k==='lines')t=`${d.lines.map(l=>`"${l}"`).join(' / ')} · Instrument Sans Medium · about 1.8% of cover height · ${d.ink}`;
+  if(z.k==='head')t=`"${s.headline.trim()}" · ${f.hn} · ${d.ink} · about ${s.hsize==='big'?'7':s.hsize==='mid'?'5':'3.5'}% of cover height`;
+  if(z.k==='badge')t=`"${s.badge.trim()}" · ${get(BSHAPE,s.bshape).p} · ${d.acc}`;
+  if(z.k==='foot')t=`${footParts(s,d).join(' · ')}${s.barcode?' · barcode right':''} · about 1.2% of cover height`;
+  T.push(`${z.id} ${z.name.padEnd(12)} ${rectTxt(z)}\n  ${t}`)});
+ if(s.tagline.trim())T.push(`+ Tagline "${s.tagline.trim()}" · Instrument Sans Medium · tracked +300 · under the masthead`);
+ if(s.frame!=='none')T.push(`+ Frame ${d.fr.hex}`);
+ return[{t:'Plate prompt (no text)',x:A.join('\n\n'),n:'Paste this first. Upscale only after you approve the plate.'},{t:'Type sheet for finishing',x:T.join('\n'),n:'Hand-off specs for InDesign or Photoshop. Fonts are Google Fonts.'}];
+}
+function variantsOf(s){
+ const mk=(t,o,n)=>{const v=Object.assign({},s,o);return{t,x:brief(v,s.detail==='compact'?'standard':s.detail),n}};
+ const alt=['direct','away','laugh','walk'].filter(p=>p!==s.pose)[0];
+ return[mk('A · Hero portrait',{framing:'closeup',lens:'85',pos:s.pos==='bleed'?'bleed':'overlap'},'Tighter crop, masthead overlap where it suits the subject.'),
+  mk('B · Environmental',{framing:'wide',light:s.light==='flash'?'window':'golden',lens:'35',pos:'top',pose:alt},'Subject smaller, more of the setting, golden light.'),
+  mk('C · Bold graphic',{framing:'hs',grade:'pop',light:'flash',pos:'bleed',lines:s.lines.slice(0,2),place:'right'},'Oversized masthead, punchy color, fewer cover lines.')];
+}
+function refineOf(s){const d=derive(s),K='Keep the photograph, composition, lighting and layout exactly as they are. Change nothing else.',KP=K.replace('photograph','image');
+ const C=[];
+ const txt=[`masthead "${d.brand}"`];if(s.headline.trim())txt.push(`headline "${s.headline.trim()}"`);if(d.lines.length)txt.push(`cover lines ${d.lines.map(l=>`"${l}"`).join(', ')}`);
+ C.push({t:'Fix text only',x:`Correct only the text so it reads exactly: ${txt.join('; ')}. Remove any extra or misspelled words. ${KP}`,n:'Use when letters come back garbled or lines are misspelled.'});
+ C.push({t:'Recolor masthead',x:`Change only the masthead color to ${s.mcolor==='acc'?'#FFFFFF':d.acc} and keep its font, size and position. ${KP}`,n:'Swap the HEX for any color you want to test.'});
+ C.push({t:'Trim cover lines',x:`Keep only the first two cover lines${d.lines.length>1?`: "${d.lines[0]}" and "${d.lines[1]}"`:''}. Remove the rest and rebalance the spacing. ${KP}`,n:'Fewer lines render more cleanly.'});
+ C.push({t:'Realism pass',x:d.isP?`Make skin and fabric more natural: visible pores, fine film grain and softer highlights, with no airbrushed look. Keep the pose, outfit, expression and all text unchanged. ${KP}`:`Make materials and light more natural: real textures, accurate shadows and subtle film grain. Keep the subject, framing and all text unchanged. ${KP}`,n:'One change per turn avoids drift.'});
+ C.push({t:'Reframe',x:`Reframe the hero image slightly tighter on the subject and keep the masthead fully visible. Keep the subject, lighting, color grade and all text unchanged.`,n:'If it drifts, add a keep-clause or mask the area.'});
+ C.push({t:'Branch a variant',x:`Using this approved cover as the master, create a variant with a ${get(GRADE,s.grade).k==='pastel'?'bold saturated':'soft pastel'} color palette. Keep the subject, pose, framing, masthead and all text exactly the same.`,n:'Branch from a sharp master in one or two hops.'});
+ C.push({t:'Finishing pass',x:`Sharpen the edges of all type and add subtle print-ready finishing. Add no new elements. ${KP}`,n:'Upscale to 4K or 8K last, after the cover is approved.'});
+ return C;
+}
+function health(s){const d=derive(s),r=[];const add=(st,t)=>r.push({st,t});
+ const bn=s.brand.trim();
+ add(!bn?'bad':bn.length>20?'warn':'ok',!bn?'Add a masthead name.':bn.length>20?'Long masthead: shorten it or use a condensed face.':'Masthead name length is safe.');
+ add(s.subject.trim().length<10?'bad':'ok',s.subject.trim().length<10?'Describe the subject in more detail.':'Subject is described.');
+ add(s.setting.trim()?'ok':'warn',s.setting.trim()?'Setting is defined.':'No setting: the backdrop will be left to chance.');
+ const n=s.lines.map(x=>x.trim()).filter(Boolean).length;
+ add(n>d.cap?'warn':'ok',n>d.cap?`${n} cover lines: ${MODELS[s.model].n} gets ${d.cap}. Extras are trimmed.`:`${n} cover line${n===1?'':'s'}: within the ${d.cap} limit.`);
+ const lw=Math.max(0,...s.lines.map(words));add(lw>10?'warn':'ok',lw>10?'A cover line runs over 10 words. Short lines render more reliably.':'Cover lines are short enough.');
+ add(words(s.headline)>6?'warn':'ok',words(s.headline)>6?'Headline is over 6 words.':'Headline length is good.');
+ const ct=contrast(d.mh,d.g.pal[0]);add(ct<2.5&&s.pos!=='overlap'?'warn':'ok',ct<2.5&&s.pos!=='overlap'?`Masthead color has low contrast with the backdrop (${ct.toFixed(1)}:1).`:'Masthead color reads against the backdrop.');
+ if(s.pos==='overlap')add(overlapNote(s)?'ok':'warn',overlapNote(s)?'Overlap works with this subject.':'Overlap works best with a person or animal.');
+ if(s.frame!=='none'&&s.pos==='bleed')add('warn','A frame and a bleeding masthead compete. Pick one.');
+ if(s.refs.some(x=>!x.d.trim()))add('warn','Describe what each reference image shows.');
+ const sc=Math.round(100*r.reduce((a,x)=>a+(x.st==='ok'?1:x.st==='warn'?.5:0),0)/r.length);
+ return{r,sc};
+}
+/* ---------- UI: controls ---------- */
+const POSIC={top:'<rect x="4" y="4" width="20" height="5"/>',overlap:'<rect x="4" y="4" width="20" height="5"/><circle cx="14" cy="14" r="5" class="o"/>',left:'<rect x="3" y="4" width="14" height="5"/>',bleed:'<rect x="-1" y="3" width="30" height="8"/>',stack:'<rect x="3" y="4" width="12" height="4"/><rect x="3" y="10" width="12" height="4"/>'};
+const chipHTML={
+ pos:o=>`<svg viewBox="0 0 28 36"><rect class="o" x=".5" y=".5" width="27" height="35" rx="2"/>${POSIC[o.k]}</svg>${o.l}`,
+ font:o=>`<span style="font-family:${FONTS[o.k].fam};font-weight:${FONTS[o.k].w};font-size:15px;letter-spacing:0">Aa</span>${FONTS[o.k].l}`,
+ aspect:o=>{const[a,b]=o.k.split(':').map(Number),w=a>=b?18:18*a/b,h=a>=b?18*b/a:18;return`<svg viewBox="0 0 20 20"><rect class="o" x="${(20-w)/2}" y="${(20-h)/2}" width="${w}" height="${h}" rx="1"/></svg>${o.l}`},
+ mcolor:o=>`<i class="dot" style="background:${o.k==='white'?'#fff':o.k==='black'?'#111':o.k==='acc'?S.accent:GENRES[S.genre].pal[2]}"></i>${o.l}`
+};
+const ROWS=[['cType','type',TYPES],['cFraming','framing',FRAMING],['cLight','light',LIGHT],['cLens','lens',LENS],['cMedium','medium',MEDIUM],['cGrade','grade',GRADE],['cMood','mood',MOODS],['cFont','font',O(FONTS)],['cPos','pos',MPOS],['cCase','mcase',CASES],['cMcol','mcolor',MCOL],['cFrame','frame',FRAMES],['cHsize','hsize',HSIZE],['cHpos','hpos',HPOS],['cPlace','place',PLACE],['cBshape','bshape',BSHAPE],['cAspect','aspect',ASPECTS],['cRes','res',RES],['cSurface','surface',SURF]];
+function buildChips(){
+ ROWS.forEach(([id,key,arr])=>{const el=$('#'+id);if(!el)return;const f=chipHTML[key==='font'?'font':key==='mcolor'?'mcolor':key];
+  el.innerHTML=arr.map(o=>`<button class="chip" data-v="${o.k}" aria-pressed="false">${f?f(o):o.l}</button>`).join('')});
+ $('#cPose').innerHTML=POSE.map(o=>`<button class="chip" data-v="${o.k}" aria-pressed="false">${o.l}</button>`).join('');
+ $('#models').innerHTML=Object.entries(MODELS).map(([k,m])=>`<button data-v="${k}" aria-pressed="false">${m.n}</button>`).join('');
+ $('#rail').innerHTML=Object.entries(GENRES).map(([k,g])=>{const f=FONTS[g.font],fr=FRAMES.find(x=>x.k===g.frame);
+  return`<button class="gcard" data-genre="${k}" aria-pressed="false" style="--b1:${g.pal[0]};--b2:${g.pal[1]};--ink:${g.pal[2]};--acc:${g.pal[3]};--fc:${fr.hex||'transparent'}"><div class="gmini"><i class="gm-b"></i><b class="gm-m" style="font-family:${f.fam};font-weight:${f.w}">${esc(g.s.brand||'Brand')}</b><i class="gm-f"></i></div><div class="gn">${g.n}</div><small>${g.k}</small></button>`}).join('');
+ $('#togs').innerHTML=[['barcode','Barcode'],['showDate','Date'],['showPrice','Price'],['showUrl','Website'],['layered','Editable text layers']].map(([k,l])=>`<label><input type="checkbox" data-tog="${k}"> ${l}</label>`).join('');
+ $('#pills').innerHTML=[0,1,2,3,4,5].map(i=>`<button data-go="${i}" aria-label="Chapter ${i+1}"></button>`).join('');
+}
+function linesUI(){const el=$('#lines');el.innerHTML=S.lines.map((l,i)=>`<div class="lineRow"><input class="in" data-line="${i}" value="${esc(l).replace(/"/g,'&quot;')}" placeholder="Cover line ${i+1}"><button data-rm="${i}" aria-label="Remove line">×</button></div>`).join('');$('#lnCount').textContent=`(${S.lines.filter(x=>x.trim()).length}/6)`}
+function refsUI(){$('#refs').innerHTML=S.refs.map((r,i)=>`<div class="refRow"><select class="in" data-rr="${i}">${[['identity','Face'],['outfit','Outfit'],['style','Style'],['layout','Layout'],['product','Product']].map(([k,l])=>`<option value="${k}"${r.r===k?' selected':''}>${l}</option>`).join('')}</select><input class="in" data-rd="${i}" value="${esc(r.d).replace(/"/g,'&quot;')}" placeholder="e.g. a woman in a red coat"><button data-rrm="${i}" style="border:0;background:none;color:var(--faint);font-size:16px">×</button></div>`).join('')}
+function swatches(){const g=GENRES[S.genre],c=[...new Set([g.pal[3],g.pal[2],'#E1251B','#FFCC00','#2540FF','#F4C27A','#FFFFFF'].map(x=>x.toUpperCase()))];
+ $('#swatches').innerHTML=c.map(h=>`<button class="chip" data-acc="${h}" aria-pressed="${S.accent.toUpperCase()===h}" style="padding:5px 9px"><i class="dot" style="background:${h}"></i>${h}</button>`).join('')+`<label class="chip" style="cursor:pointer"><input type="color" value="${S.accent}" data-accpick style="width:16px;height:16px;border:0;padding:0;background:none">Custom</label>`;$('#accHex').textContent=S.accent.toUpperCase()}
+function syncControls(){
+ ROWS.forEach(([id,key])=>{const el=$('#'+id);if(!el)return;$$('.chip',el).forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',Array.isArray(S[key])?S[key].includes(v):S[key]===v)})});
+ $$('#cPose .chip').forEach(b=>b.setAttribute('aria-pressed',S.pose===b.dataset.v));
+ $$('#models button').forEach(b=>b.setAttribute('aria-pressed',S.model===b.dataset.v));
+ $$('.gcard').forEach(b=>b.setAttribute('aria-pressed',S.genre===b.dataset.genre));
+ $$('[data-bind]').forEach(i=>{if(document.activeElement!==i)i.value=S[i.dataset.bind]||''});
+ $$('[data-tog]').forEach(i=>i.checked=i.dataset.tog==='tab'?S.tab:!!S[i.dataset.tog]);
+ const ill=S.type==='illus',isP=S.type==='person'||S.type==='group';
+ $$('[data-ph]').forEach(e=>e.classList.toggle('hide',ill));$$('[data-il]').forEach(e=>e.classList.toggle('hide',!ill));
+ $('#poseBox').classList.toggle('hide',!isP);
+ $$('#cPose .chip').forEach(b=>{const p=POSE.find(x=>x.k===b.dataset.v);b.classList.toggle('hide',S.type==='group'&&!p.g)});
+ $('#lblWard').textContent=WARDLBL[S.type];
+ $$('#cMcol .chip i').forEach((e,i)=>e.style.background=['',"#fff","#111",S.accent][i]||GENRES[S.genre].pal[2]);
+ $$('#cMcol .chip')[0].querySelector('i').style.background=GENRES[S.genre].pal[2];
+ swatches();
+}
+/* ---------- preview ---------- */
+const SIL={
+ person:'<path d="M6 130C6 96 26 78 50 74c24 4 44 22 44 56z"/><rect x="45" y="50" width="10" height="28"/><ellipse cx="50" cy="36" rx="13" ry="17"/>',
+ full:'<ellipse cx="50" cy="14" rx="7" ry="9"/><path d="M36 28c8-4 20-4 28 0l6 52-8 50H42L34 80z"/>',
+ group:'<path d="M0 130C0 100 18 86 34 82l10 48z"/><ellipse cx="30" cy="48" rx="12" ry="15"/><path d="M116 130c0-30-18-44-34-48l-10 48z"/><ellipse cx="86" cy="50" rx="12" ry="15"/><path d="M26 130c0-34 22-50 54-50s54 16 54 50z" opacity=".85"/><ellipse cx="80" cy="36" rx="15" ry="19"/>',
+ object:'<ellipse cx="50" cy="122" rx="38" ry="6" opacity=".4"/><rect x="22" y="40" width="56" height="78" rx="14"/><rect x="30" y="48" width="8" height="62" rx="4" fill="#fff" opacity=".25"/>',
+ nature:'<circle cx="68" cy="40" r="14" opacity=".8"/><path d="M0 130V92l24-26 18 20 22-34 36 42v36z"/><path d="M0 130v-22l30-12 30 14 40-10v30z" opacity=".7"/>',
+ place:'<path d="M20 130V50a30 30 0 0 1 60 0v80z"/><path d="M0 130l20-14h60l20 14z" opacity=".6"/>',
+ illus:'<circle cx="50" cy="52" r="30"/><path d="M0 130 40 74l36 56z" opacity=".7"/><rect x="62" y="84" width="30" height="46" opacity=".5"/>'
+};
+function subjectHTML(s){const t=s.type,fr=s.framing;const vb=t==='group'?'0 0 134 130':'0 0 100 130';
+ const k=t==='person'?(fr==='full'||fr==='wide'?'full':'person'):t;
+ const hh={closeup:98,hs:86,half:74,full:68,wide:36,flat:62}[fr],mid=fr==='flat'||(t!=='person'&&t!=='group'&&t!=='nature'&&fr!=='closeup'&&false);
+ return`<div class="c-sub${fr==='flat'?' mid':''}" style="--sh:${hh}%"><svg viewBox="${vb}" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient></defs><g fill="url(#sg)">${SIL[k]}</g></svg></div>`}
+function bc(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;let x=0,r='';for(let i=0;i<34;i++){h=(h*1103515245+12345)&0x7fffffff;const w=1+h%3;if(i%2===0)r+=`<rect x="${x}" y="0" width="${w}" height="30"/>`;x+=w+.5}return`<svg viewBox="0 0 ${Math.ceil(x)} 30" preserveAspectRatio="none" style="width:${Math.max(8,x/3.2)}cqw">${r}</svg>`}
+const ui={zones:false,safe:false};let first=true;
+function pos(r){return`left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%`}
+function renderPreview(){
+ const d=derive(S),g=d.g,Z=zonesOf(S),cv=$('#cover'),[aw,ah]=S.aspect.split(':').map(Number),f=d.f;
+ const stage=$('#pStage');stage.style.setProperty('--ar',aw/ah);stage.style.setProperty('--glow',S.accent);$('#arNote').textContent=`${S.aspect} · ${S.res}`;
+ const st=cv.style;st.setProperty('--b1',g.pal[0]);st.setProperty('--b2',g.pal[1]);st.setProperty('--acc',S.accent);st.setProperty('--ic',g.pal[2]);st.setProperty('--mc',d.mh);
+ st.setProperty('--mf',f.fam);st.setProperty('--mw',f.w);st.setProperty('--ml',f.ls);st.setProperty('--mt',S.mcase==='upper'?'uppercase':'none');
+ st.setProperty('--hf',f.hf);st.setProperty('--hw',f.hw);st.setProperty('--hi',f.hi);
+ const fr=FRAMES.find(x=>x.k===S.frame);st.setProperty('--fw',S.frame==='none'?'0':(S.frame==='white'||S.frame==='black')?'1.4cqw':'3cqw');st.setProperty('--fc',fr.hex||'transparent');
+ st.setProperty('--bt',lum(S.accent)>.45?'#111':'#fff');
+ const z=k=>Z.find(x=>x.k===k);let h='<div class="c-v"></div>'+subjectHTML(S);
+ const m=z('mast'),mr=m.r[0],name=d.brand.replace(/^\[|\]$/g,'');
+ const parts=S.pos==='stack'&&/\s/.test(name)?name.split(/\s+/).slice(0,2):[name];
+ h+=`<div class="c-mast ${S.pos==='overlap'?'over':'top'}${S.tab?' blk':''}" data-fit="${parts.length}" data-bleed="${S.pos==='bleed'?1:0}" style="${pos(mr)};align-items:center;justify-content:${m.al==='center'?'center':'flex-start'};text-align:${m.al}"><span>${parts.map(esc).join('<br>')}</span></div>`;
+ if(S.tagline.trim()){const t=Z.find(x=>x.k==='tag').r[0];h+=`<div class="c-tag" style="top:${t.y}%;${S.pos==='left'||S.pos==='stack'?'text-align:left;left:6%':''}">${esc(S.tagline)}</div>`}
+ const hz=z('head');if(hz)h+=`<div class="c-head" data-fs="${S.hsize==='big'?.09:S.hsize==='mid'?.062:.042}" style="${pos(hz.r[0])};justify-content:${hz.al==='center'?'center':'flex-start'};text-align:${hz.al}"><span>${esc(S.headline)}</span></div>`;
+ const lz=z('lines');if(lz){const L=d.lines;const chunks=lz.side==='both'?[L.slice(0,Math.ceil(L.length/2)),L.slice(Math.ceil(L.length/2))]:[L];
+  lz.r.forEach((r,i)=>{h+=`<div class="c-lines ${lz.side==='bottom'?'row':'cl'}${lz.side==='right'||(lz.side==='both'&&i===1)?' r':''}" style="${pos(r)}">${(chunks[i]||[]).map(l=>`<div class="c-ln">${esc(l)}</div>`).join('')}</div>`})}
+ const bz=z('badge');if(bz){const r=bz.r[0];h+=`<div class="c-bd ${S.bshape==='circle'?'circle':S.bshape==='rib'?'rib':''}" style="left:${r.x}%;top:${r.y}%;width:${S.bshape==='circle'?Math.min(r.w,r.h*1.6):r.w}%;${S.bshape==='burst'?'clip-path:polygon('+Array.from({length:32},(_,i)=>{const a=i/32*6.2832,rr=i%2?42:50;return`${50+rr*Math.cos(a)}% ${50+rr*Math.sin(a)}%`}).join(',')+');aspect-ratio:1':''}${S.bshape==='rib'?';left:-6%;top:5%;width:34%':''}">${esc(S.badge)}</div>`}
+ const fz=z('foot');if(fz){const r=fz.r[0],fp=[S.showDate&&S.date.trim(),S.issue.trim(),S.showPrice&&S.price.trim(),S.showUrl&&S.url.trim()].filter(Boolean);h+=`<div class="c-foot" style="${pos(r)}"><span>${fp.map(esc).join('  ·  ')}</span>${S.barcode?bc(name+S.date):''}</div>`}
+ if(S.frame!=='none')h+='<div class="c-fr"></div>';
+ if(ui.safe)h+='<div class="safe"></div>';
+ if(ui.zones)h+='<div class="zones">'+Z.filter(x=>!x.hidden).map(x=>x.r.map((r,i)=>`<div class="zone" style="${pos(r)}">${i?'':`<b>${x.id}</b>`}</div>`).join('')).join('')+'</div>';
+ h+='<div class="glare"></div>';
+ cv.innerHTML=h;
+ if(first){cv.classList.add('dev');first=false}else cv.classList.remove('dev');
+ fitAll();
+}
+function fitAll(){const cv=$('#cover');if(!cv||!cv.clientWidth)return;const W=cv.clientWidth,H=cv.clientHeight;
+ const m=$('.c-mast',cv);if(m){const sp=m.firstElementChild,mh=m.clientHeight,mw=m.clientWidth,n=+m.dataset.fit;sp.style.fontSize='100px';sp.style.whiteSpace='nowrap';const w=sp.getBoundingClientRect().width||1;const target=m.dataset.bleed==='1'?mw*1.1:mw*.98;let fs=100*target/w;fs=Math.min(fs,mh/(.98*n)/.95);sp.style.fontSize=fs+'px'}
+ const hd=$('.c-head',cv);if(hd){const sp=hd.firstElementChild;let fs=W*(+hd.dataset.fs);sp.style.fontSize=fs+'px';sp.style.display='block';let i=0;while(sp.offsetHeight>hd.clientHeight+1&&i++<30)sp.style.fontSize=(fs*=.93)+'px'}
+ $$('.c-lines',cv).forEach(l=>{let fs=W*.03;l.style.fontSize=fs+'px';let i=0;while((l.scrollHeight>l.clientHeight+1||l.scrollWidth>l.clientWidth+1)&&i++<30){fs*=.94;l.style.fontSize=fs+'px'}});
+}
+new ResizeObserver(()=>fitAll()).observe($('#pStage'));document.fonts&&document.fonts.ready.then(fitAll);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitAll);
+/* tilt */
+(()=>{const c=$('#crop'),box=$('#pStage');if(matchMedia('(prefers-reduced-motion:reduce),(pointer:coarse)').matches)return;
+ box.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*9}deg) rotateX(${-y*9}deg)`;c.style.setProperty('--gx',(x+.5)*100+'%');c.style.setProperty('--gy',(y+.5)*100+'%');const gl=$('.glare',c);if(gl){gl.style.setProperty('--gx',(x+.5)*100+'%');gl.style.setProperty('--gy',(y+.5)*100+'%')}});
+ box.addEventListener('pointerleave',()=>c.style.transform='')})();
+/* ---------- output ---------- */
+function hl(t,kind){let h=esc(t);
+ if(kind==='json')return h.replace(/("(?:[^"\\]|\\.)*")(\s*:)?/g,(m,a,b)=>b?`<span class="kk">${a}</span>${b}`:`<span class="qt">${a}</span>`);
+ h=h.replace(/"([^"\n]*)"/g,'<span class="qt">"$1"</span>');
+ if(kind==='director'||kind==='layout')h=h.replace(/^((?:ZONE [A-H] · )?[A-Z][A-Z &·\-—]+?)(\s*:|\s—)/gm,'<span class="lb">$1</span>$2');
+ return h}
+function cardsFor(id){const s=S;
+ if(id==='brief')return[{t:'Brief',x:brief(s)}];
+ if(id==='director')return[{t:'Director',x:director(s)}];
+ if(id==='json')return[{t:'JSON',x:jsonOut(s),k:'json'}];
+ if(id==='layout')return[{t:'Layout-first',x:layout(s)}];
+ if(id==='plate')return plate(s);
+ if(id==='compact')return[{t:'Compact',x:compact(s)}];
+ if(id==='variants')return variantsOf(s);
+ return refineOf(s)}
+let cur=[];
+function renderOutput(){
+ const t=TABS.find(x=>x[0]===S.tabId)||TABS[0];
+ $('#tabs').innerHTML=TABS.map((x,i)=>`<button role="tab" data-tab="${x[0]}" aria-selected="${x[0]===t[0]}"><sup>${i+1}</sup>${x[1]}</button>`).join('');
+ cur=cardsFor(t[0]);const M=MODELS[S.model];
+ const multi=cur.length>1,hh=health(S);
+ const showDet=['brief','plate','variants'].includes(t[0]);
+ let h=`<div class="setrow">Set in Gemini: <b>${S.aspect}</b><b>${S.res}</b>${M.think?'<b>Thinking: High</b>':''}<b>Upscale last</b></div>`;
+ h+=`<div class="why">${t[2]}</div>`;
+ if(showDet)h+=`<div class="sub"><span class="lbl" style="margin:0">Detail</span><div class="chips" id="detRow">${['compact','standard','rich'].map(k=>`<button class="chip" data-det="${k}" aria-pressed="${S.detail===k}">${cap1(k)}</button>`).join('')}</div></div>`;
+ h+=cur.map((c,i)=>{const w=words(c.x);return`<div class="card"><header><span>${esc(c.t)}</span><span class="m"><span>${w} words · ${c.x.length} chars</span><button class="btn" data-copy="${i}" style="padding:4px 9px">Copy</button></span></header><pre>${hl(c.x,c.k||t[0])}</pre>${c.n?`<div class="note">${esc(c.n)}</div>`:''}</div>`}).join('');
+ const tw=cur.reduce((a,c)=>a+words(c.x),0);
+ h+=`<div class="bar"><button class="btn pri" id="bCopy">${multi?`Copy all ${cur.length}`:'Copy prompt'} <span class="kbd" style="color:#fff;border-color:rgba(255,255,255,.4)">⌘↵</span></button><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini ↗</a><button class="btn" id="bDl">Download</button></div>`;
+ const C=2*Math.PI*17;
+ h+=`<details class="health" open><summary><svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.5"/><circle cx="20" cy="20" r="17" fill="none" stroke="${hh.sc>=80?'#7fd48c':hh.sc>=55?'#ffcf5f':'#ff6b6b'}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C*hh.sc/100} ${C}" transform="rotate(-90 20 20)"/><text x="20" y="24" text-anchor="middle" fill="#f1ece2" font-size="11" font-family="IBM Plex Mono">${hh.sc}</text></svg><span>Prompt health<small style="display:block;font-weight:400;color:var(--faint)">${tw} words in this view</small></span></summary><div class="hl">${hh.r.map(x=>`<div class="${x.st==='ok'?'ok':x.st==='warn'?'warn':'bad'}"><i>${x.st==='ok'?'✓':x.st==='warn'?'!':'✕'}</i><span>${esc(x.t)}</span></div>`).join('')}</div></details>`;
+ const body=$('#obody'),sc=body.scrollTop;body.innerHTML=h;body.scrollTop=sc;
+}
+/* ---------- summaries / progress ---------- */
+let chapOpen=0;
+function summaries(){const g=GENRES[S.genre];
+ $('#sum0').textContent=`${S.brand||'No name'} · ${g.n}`;
+ $('#sum1').textContent=`${get(TYPES,S.type).l} · ${get(FRAMING,S.framing).l}`;
+ $('#sum2').textContent=S.type==='illus'?`${get(MEDIUM,S.medium).l} · ${S.mood.join(', ')||'no mood'}`:`${get(LIGHT,S.light).l} · ${get(LENS,S.lens).l} · ${get(GRADE,S.grade).l}`;
+ $('#sum3').textContent=`${FONTS[S.font].l} · ${get(MPOS,S.pos).l}`;
+ $('#sum4').textContent=S.headline||'No headline';
+ $('#sum5').textContent=`${S.aspect} · ${get(SURF,S.surface).l} · ${S.res}`;
+ const done=[S.brand.trim(),S.subject.trim(),true,true,S.headline.trim()||S.lines.some(x=>x.trim()),true];
+ $$('#pills button').forEach((b,i)=>{b.className=i===chapOpen?'cur':done[i]?'done':''});
+ $('#progTxt').textContent=`${chapOpen+1} / 6`;
+}
+let raf=0;
+function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{syncControls();summaries();renderPreview();renderOutput();save()})}
+/* ---------- persistence ---------- */
+const KEY='masthead.v1',HK='masthead.hist.v1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const h=location.hash.match(/#s=(.+)/);if(h){return JSON.parse(decodeURIComponent(escape(atob(h[1]))))}const t=localStorage.getItem(KEY);return t?JSON.parse(t):null}catch(e){return null}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}}
+const joinAll=()=>cur.map(c=>cur.length>1?`### ${c.t}\n${c.x}`:c.x).join('\n\n');
+/* ---------- events ---------- */
+function setKey(k,v,multi){const dk=k;
+ if(multi){const a=S[k],i=a.indexOf(v);if(i>-1)a.splice(i,1);else{a.push(v);if(a.length>multi)a.shift()}}
+ else S[k]=v;
+ if(k==='type'){const ok=POSE.find(p=>p.k===S.pose);if(S.type==='group'&&ok&&!ok.g)S.pose='direct'}
+ if(k==='pos'&&v==='overlap'&&!['person','group','nature'].includes(S.type))toast('Overlap works best with a person or animal');
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a,header,label');if(!t)return;
+ const ch=t.closest('.chips');
+ if(t.dataset.genre){applyGenre(t.dataset.genre,false);render();return}
+ if(t.dataset.acc){S.accent=t.dataset.acc;render();return}
+ if(ch&&t.dataset.v!==undefined&&ch.dataset.key){setKey(ch.dataset.key,t.dataset.v,+ch.dataset.multi||0);render();return}
+ if(ch&&ch.id==='cPose'){S.pose=t.dataset.v;render();return}
+ if(t.closest('#models')&&t.dataset.v){S.model=t.dataset.v;render();return}
+ if(t.dataset.tab){S.tabId=t.dataset.tab;render();return}
+ if(t.dataset.det){S.detail=t.dataset.det;render();return}
+ if(t.dataset.copy!==undefined){copy(cur[+t.dataset.copy].x);toast('Copied');return}
+ if(t.id==='bCopy'){copy(joinAll());toast(cur.length>1?`Copied ${cur.length} prompts`:'Prompt copied');return}
+ if(t.id==='bDl'){const j=S.tabId==='json',b=new Blob([joinAll()],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`masthead-${(S.brand||'cover').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${S.tabId}.${j?'json':'txt'}`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);return}
+ if(t.dataset.idea){const k=t.dataset.idea,p=k==='headline'?IDEAS.headline:IDEAS[k][S.type];const n=p[Math.floor(Math.random()*p.length)];S[k]=n;dirty[k]=true;render();return}
+ if(t.dataset.rail){$('#rail').scrollBy({left:260*+t.dataset.rail,behavior:'smooth'});return}
+ if(t.dataset.go!==undefined){openChap(+t.dataset.go,true);return}
+ if(t.dataset.next!==undefined){openChap(chapOpen+1,true);return}
+ if(t.dataset.rm!==undefined){S.lines.splice(+t.dataset.rm,1);dirty.lines=true;linesUI();render();return}
+ if(t.dataset.rrm!==undefined){S.refs.splice(+t.dataset.rrm,1);refsUI();render();return}
+ if(t.id==='bLine'){if(S.lines.length<6){S.lines.push('');dirty.lines=true;linesUI();render()}return}
+ if(t.id==='bRef'){if(S.refs.length<3){S.refs.push({r:'identity',d:''});refsUI();render()}return}
+ if(t.id==='bSample'){applyGenre(S.genre,true);linesUI();render();toast('Sample issue loaded');return}
+ if(t.id==='bShuffle'){const ks=Object.keys(GENRES).filter(k=>k!=='custom');applyGenre(ks[Math.floor(Math.random()*ks.length)],true);linesUI();render();return}
+ if(t.id==='bReset'){S=base();Object.keys(dirty).forEach(k=>dirty[k]=false);applyGenre('haute',true);S.refs=[];linesUI();refsUI();render();return}
+ if(t.id==='bShare'){const u=location.href.split('#')[0]+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify(S))));copy(u);toast('Link to this setup copied');return}
+ if(t.id==='bSave'){try{const h=JSON.parse(localStorage.getItem(HK)||'[]');h.unshift({t:Date.now(),s:S});localStorage.setItem(HK,JSON.stringify(h.slice(0,20)));toast('Snapshot saved')}catch(_){toast('Storage unavailable here')}return}
+ if(t.id==='bHist'){histUI();$('#dlg').showModal();return}
+ if(t.id==='dClose'){$('#dlg').close();return}
+ if(t.dataset.hl!==undefined||t.dataset.hd!==undefined){const h=JSON.parse(localStorage.getItem(HK)||'[]');if(t.dataset.hd!==undefined){h.splice(+t.dataset.hd,1);localStorage.setItem(HK,JSON.stringify(h));histUI()}else{S=Object.assign(base(),h[+t.dataset.hl].s);linesUI();refsUI();$('#dlg').close();render()}return}
+ if(t.id==='tZones'){ui.zones=!ui.zones;t.setAttribute('aria-pressed',ui.zones);renderPreview();return}
+ if(t.id==='tSafe'){ui.safe=!ui.safe;t.setAttribute('aria-pressed',ui.safe);renderPreview();return}
+ const hd=t.closest('.chap>header');if(hd){const c=hd.parentElement;openChap(+c.dataset.c,false,c.classList.contains('open'));return}
+ const mn=t.closest('#mnav');if(mn&&t.dataset.p){$$('#mnav button').forEach(b=>b.classList.toggle('on',b===t));['pBuild','pStage','pOut'].forEach(id=>$('#'+id).classList.toggle('show',id===t.dataset.p));renderPreview();return}
+});
+function histUI(){let h=[];try{h=JSON.parse(localStorage.getItem(HK)||'[]')}catch(_){}
+ $('#dBody').innerHTML=h.length?h.map((x,i)=>`<div class="hrow"><div>${esc(x.s.brand||'Untitled')}<small>${GENRES[x.s.genre]?.n||''} · ${new Date(x.t).toLocaleString()}</small></div><button class="btn" data-hl="${i}">Load</button><button class="btn" data-hd="${i}">Delete</button></div>`).join(''):'<div class="why">No snapshots yet. Press Save to keep a setup.</div>'}
+function openChap(i,scroll,toggleClose){i=Math.max(0,Math.min(5,i));const cs=$$('.chap');
+ cs.forEach((c,j)=>c.classList.toggle('open',j===i&&!(toggleClose&&j===chapOpen)));chapOpen=i;summaries();
+ if(scroll||true)setTimeout(()=>cs[i].scrollIntoView({block:'start',behavior:'smooth'}),60)}
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.bind){S[t.dataset.bind]=t.value;dirty[t.dataset.bind]=true;if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=t.scrollHeight+'px'}render()}
+ else if(t.dataset.line!==undefined){S.lines[+t.dataset.line]=t.value;dirty.lines=true;render()}
+ else if(t.dataset.rd!==undefined){S.refs[+t.dataset.rd].d=t.value;render()}
+ else if(t.dataset.accpick!==undefined){S.accent=t.value;render()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.tog){if(t.dataset.tog==='tab')S.tab=t.checked;else S[t.dataset.tog]=t.checked;render()}
+ else if(t.dataset.rr!==undefined){S.refs[+t.dataset.rr].r=t.value;render()}});
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();copy(joinAll());toast('Prompt copied')}
+ if(e.altKey&&/^[1-8]$/.test(e.key)){e.preventDefault();S.tabId=TABS[+e.key-1][0];render()}});
+(()=>{const r=$('#rail');let d=0,x=0,sl=0;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=1;x=e.clientX;sl=r.scrollLeft});window.addEventListener('pointerup',()=>d=0);r.addEventListener('pointermove',e=>{if(d&&Math.abs(e.clientX-x)>4){r.scrollLeft=sl-(e.clientX-x)}})})();
+/* ---------- init ---------- */
+buildChips();
+const saved=load();
+if(saved&&saved.genre){S=Object.assign(base(),saved);CONTENT.forEach(k=>dirty[k]=true)}else applyGenre('haute',true);
+if(!Array.isArray(S.lines))S.lines=['',''];if(!Array.isArray(S.refs))S.refs=[];
+linesUI();refsUI();render();
+setTimeout(()=>{$$('textarea[data-bind]').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})},50);
+})();
+</script>
+</body>
+</html>
